@@ -1,15 +1,15 @@
 # Build & Subscription Manifest
 
-- Built at (UTC): 2026-12-05 19:17:13
+- Built at (UTC): 2026-12-05 20:19:46
 - Subscription files ready: 4
 
 ## Subscription Endpoints (`dist/subscriptions/`)
 
-- `index-base64.txt` — `209` bytes | sha256: `f84a8eff147b517e...`
+- `index-base64.txt` — `209` bytes | sha256: `19fcd80b59d0671a...`
 - `mihomo-smart-routing.yaml` — `21144` bytes | sha256: `37fe244cc781404d...`
 - `singbox-smart-routing.json` — `15580` bytes | sha256: `122720cb85b0ca5f...`
 - `v2rayn-dns.json` — `1066` bytes | sha256: `0d46099c5f3627c5...`
-- `v2rayn-smart-routing.json` — `11694` bytes | sha256: `ae523d6c3bbde766...`
+- `v2rayn-smart-routing.json` — `11532` bytes | sha256: `e7de119a5403e21e...`
 
 ## Custom Rule Group Totals
 
