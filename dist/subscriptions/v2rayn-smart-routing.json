@@ -253,20 +253,28 @@
     "enabled": true,
     "domain": [
       "geosite:google-gemini",
-      "domain:1drv.com",
       "domain:apple-relay.cloudflare.com",
       "domain:apple-relay.fastly-edge.com",
-      "domain:azure.com",
-      "domain:azureedge.net",
       "domain:cursor.com",
       "domain:cursor.sh",
-      "domain:github.com",
       "domain:grok.com",
       "domain:guzzoni.apple.com",
-      "domain:live.com",
-      "domain:live.net",
       "domain:llama.com",
       "domain:meta.ai",
+      "domain:smoot.apple.com",
+      "domain:x.ai"
+    ]
+  },
+  {
+    "remarks": "Microsoft 全家桶代理",
+    "outboundTag": "proxy",
+    "enabled": true,
+    "domain": [
+      "domain:1drv.com",
+      "domain:azure.com",
+      "domain:azureedge.net",
+      "domain:live.com",
+      "domain:live.net",
       "domain:microsoft.com",
       "domain:microsoft365.com",
       "domain:microsoftstore.com",
@@ -281,13 +289,11 @@
       "domain:outlook.office.com",
       "domain:sharepoint.com",
       "domain:skype.com",
-      "domain:smoot.apple.com",
       "domain:teams.microsoft.com",
       "domain:visualstudio.com",
       "domain:windows.com",
       "domain:windows.net",
       "domain:windowsupdate.com",
-      "domain:x.ai",
       "domain:xbox.com",
       "domain:xboxlive.com"
     ]

@@ -1,16 +1,17 @@
 # Merge & Validation Report
 
-- Generated at (UTC): 2026-12-05 22:33:39
-- Total custom groups: 13
+- Generated at (UTC): 2026-12-05 22:55:24
+- Total custom groups: 14
 - Invalid entries skipped: 0
-- Cross-group overlapping rules: 22
+- Cross-group overlapping rules: 21
 
 ## Group Rule Counts
 
 - `google_us_strict`: **78** (domain_suffix=46, geosite=3, ip_cidr=29)
 - `openai_us_strict`: **60** (domain_suffix=41, geosite=1, ip_cidr=18)
 - `anthropic_us_strict`: **24** (domain_suffix=20, full_domain=1, geosite=1, ip_cidr=2)
-- `ai_other_us_strict`: **38** (domain_suffix=37, geosite=1)
+- `ai_other_us_strict`: **11** (domain_suffix=10, geosite=1)
+- `microsoft_proxy`: **26** (domain_suffix=26)
 - `social_us_strict`: **52** (domain_suffix=34, geosite=10, ip_cidr=8)
 - `finance_trading`: **9** (domain_suffix=9)
 - `bank_us`: **8** (domain_suffix=8)
@@ -40,7 +41,6 @@
 - `domain_suffix:auth0.com` -> openai_us_strict, anthropic_us_strict
 - `domain_suffix:datadoghq.com` -> openai_us_strict, anthropic_us_strict
 - `domain_suffix:featuregates.org` -> openai_us_strict, anthropic_us_strict
-- `domain_suffix:github.com` -> ai_other_us_strict, streaming_general
 - `domain_suffix:googlevideo.com` -> google_us_strict, social_us_strict
 - `domain_suffix:hcaptcha.com` -> openai_us_strict, anthropic_us_strict
 - `domain_suffix:intercom.io` -> openai_us_strict, anthropic_us_strict

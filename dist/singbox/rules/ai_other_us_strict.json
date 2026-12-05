@@ -3,43 +3,16 @@
   "rules": [
     {
       "domain_suffix": [
-        "1drv.com",
         "apple-relay.cloudflare.com",
         "apple-relay.fastly-edge.com",
-        "azure.com",
-        "azureedge.net",
         "cursor.com",
         "cursor.sh",
-        "github.com",
         "grok.com",
         "guzzoni.apple.com",
-        "live.com",
-        "live.net",
         "llama.com",
         "meta.ai",
-        "microsoft.com",
-        "microsoft365.com",
-        "microsoftstore.com",
-        "msftconnecttest.com",
-        "msftncsi.com",
-        "nuget.org",
-        "office.com",
-        "office.net",
-        "office365.com",
-        "onedrive.com",
-        "outlook.com",
-        "outlook.office.com",
-        "sharepoint.com",
-        "skype.com",
         "smoot.apple.com",
-        "teams.microsoft.com",
-        "visualstudio.com",
-        "windows.com",
-        "windows.net",
-        "windowsupdate.com",
-        "x.ai",
-        "xbox.com",
-        "xboxlive.com"
+        "x.ai"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05 22:33:39",
+  "generated_at_utc": "2026-12-05 22:55:24",
   "groups": {
     "google_us_strict": {
       "domain_suffix": [
@@ -191,20 +191,28 @@
     },
     "ai_other_us_strict": {
       "domain_suffix": [
-        "1drv.com",
         "apple-relay.cloudflare.com",
         "apple-relay.fastly-edge.com",
-        "azure.com",
-        "azureedge.net",
         "cursor.com",
         "cursor.sh",
-        "github.com",
         "grok.com",
         "guzzoni.apple.com",
-        "live.com",
-        "live.net",
         "llama.com",
         "meta.ai",
+        "smoot.apple.com",
+        "x.ai"
+      ],
+      "geosite": [
+        "google-gemini"
+      ]
+    },
+    "microsoft_proxy": {
+      "domain_suffix": [
+        "1drv.com",
+        "azure.com",
+        "azureedge.net",
+        "live.com",
+        "live.net",
         "microsoft.com",
         "microsoft365.com",
         "microsoftstore.com",
@@ -219,18 +227,13 @@
         "outlook.office.com",
         "sharepoint.com",
         "skype.com",
-        "smoot.apple.com",
         "teams.microsoft.com",
         "visualstudio.com",
         "windows.com",
         "windows.net",
         "windowsupdate.com",
-        "x.ai",
         "xbox.com",
         "xboxlive.com"
-      ],
-      "geosite": [
-        "google-gemini"
       ]
     },
     "social_us_strict": {
@@ -457,10 +460,6 @@
     "domain_suffix:featuregates.org": [
       "openai_us_strict",
       "anthropic_us_strict"
-    ],
-    "domain_suffix:github.com": [
-      "ai_other_us_strict",
-      "streaming_general"
     ],
     "domain_suffix:googlevideo.com": [
       "google_us_strict",

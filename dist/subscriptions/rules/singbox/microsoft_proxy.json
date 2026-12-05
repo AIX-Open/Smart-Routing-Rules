@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "1drv.com",
+        "azure.com",
+        "azureedge.net",
+        "live.com",
+        "live.net",
+        "microsoft.com",
+        "microsoft365.com",
+        "microsoftstore.com",
+        "msftconnecttest.com",
+        "msftncsi.com",
+        "nuget.org",
+        "office.com",
+        "office.net",
+        "office365.com",
+        "onedrive.com",
+        "outlook.com",
+        "outlook.office.com",
+        "sharepoint.com",
+        "skype.com",
+        "teams.microsoft.com",
+        "visualstudio.com",
+        "windows.com",
+        "windows.net",
+        "windowsupdate.com",
+        "xbox.com",
+        "xboxlive.com"
+      ]
+    }
+  ]
+}

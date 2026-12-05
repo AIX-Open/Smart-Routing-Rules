@@ -408,20 +408,26 @@
       {
         "outbound": "🇺🇸 美国强制出口",
         "domain_suffix": [
-          "1drv.com",
           "apple-relay.cloudflare.com",
           "apple-relay.fastly-edge.com",
-          "azure.com",
-          "azureedge.net",
           "cursor.com",
           "cursor.sh",
-          "github.com",
           "grok.com",
           "guzzoni.apple.com",
-          "live.com",
-          "live.net",
           "llama.com",
           "meta.ai",
+          "smoot.apple.com",
+          "x.ai"
+        ]
+      },
+      {
+        "outbound": "🚀 延迟最低代理",
+        "domain_suffix": [
+          "1drv.com",
+          "azure.com",
+          "azureedge.net",
+          "live.com",
+          "live.net",
           "microsoft.com",
           "microsoft365.com",
           "microsoftstore.com",
@@ -436,13 +442,11 @@
           "outlook.office.com",
           "sharepoint.com",
           "skype.com",
-          "smoot.apple.com",
           "teams.microsoft.com",
           "visualstudio.com",
           "windows.com",
           "windows.net",
           "windowsupdate.com",
-          "x.ai",
           "xbox.com",
           "xboxlive.com"
         ]
