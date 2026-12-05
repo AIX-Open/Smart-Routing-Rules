@@ -141,7 +141,7 @@ def main() -> int:
     if lan_rule:
         rule_list.append(lan_rule)
 
-    # 4. CN direct override (including Binance & CN sites)
+    # Microsoft must precede broad CN direct rules so Store traffic cannot be captured by geosite:cn.\n    microsoft_rule = make_rule_item("Microsoft 全家桶代理", "proxy", group_data=groups.get("microsoft_proxy", {}))\n    if microsoft_rule:\n        rule_list.append(microsoft_rule)\n\n    # 4. CN direct override (including Binance & CN sites)
     cn_rule = make_rule_item(
         "CN 强制直连与国内 CDN 优化",
         "direct",
