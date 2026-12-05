@@ -15,9 +15,9 @@
 
 ## 📡 客户端接入指南
 
-### 第一步：配置基础 Geo / Ruleset 来源（推荐）
+### 第一步：配置基础 Geo / Ruleset 来源（按客户端分别配置）
 
-为保证底层 `GeoIP` / `GeoSite` 数据库与远程规则集及时更新，可在客户端参数设置中填入以下基础来源（按客户端支持项填写）：
+以下来源属于客户端全局更新源，与本仓库的路由规则订阅 URL 是不同设置。v2rayN/Xray 使用 Geo 文件；sing-box 使用 `.srs` ruleset。若只使用 v2rayN/Xray，可配置 Geo 文件来源，sing-box ruleset 来源无需配置。路由规则集来源则填写本仓库的 v2rayN JSON 订阅地址。
 
 1. **Geo 文件来源（v2rayN / Xray 更新 `geoip.dat`、`geosite.dat`）**：
 
@@ -33,7 +33,7 @@
 
 ```
 
-> 填写保存后，触发客户端「更新 Geo 文件 / 规则集」，等待更新完成后再进行下一步。
+> v2rayN 中仅在配置 Geo 文件来源后更新 Geo 文件；sing-box ruleset 来源只供 sing-box 客户端使用。两者都不替代第二步的路由规则订阅，也不会修改 v2rayn-dns.json。
 
 ### 第二步：导入本仓库订阅地址（`main` 分支 Raw URL）
 
