@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Step 3.6: Automated quality gate and integrity verification for merged rules
+and multi-client subscription outputs.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+ROOT = Path(__file__).resolve().parent.parent
+MERGED_FILE = ROOT / "build-cache" / "merged_rules.json"
+DIST_DIR = ROOT / "dist"
+SUB_DIR = DIST_DIR / "subscriptions"
+
+EXPECTED_GROUPS: List[str] = [
+    "google_us_strict",
+    "openai_us_strict",
+    "anthropic_us_strict",
+    "ai_other_us_strict",
+    "social_us_strict",
+    "finance_trading",
+    "bank_us",
+    "bank_hk",
+    "bank_uk",
+    "bank_digital",
+    "cn_direct_override",
+    "streaming_general",
+    "global_geoip_fine",
+]
+
+REQUIRED_SUB_FILES: List[str] = [
+    "mihomo-smart-routing.yaml",
+    "singbox-smart-routing.json",
+    "v2rayn-smart-routing.json",
+    "v2rayn-dns.json",
+    "index-base64.txt",
+]
+
+
+def check_json_file(path: Path) -> Dict[str, Any]:
+    """Parse JSON file and fail loudly if invalid or empty."""
+    if not path.exists() or path.stat().st_size == 0:
+        raise ValueError(f"Missing or empty JSON artifact: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_non_empty_file(path: Path) -> str:
+    """Read text file and fail loudly if missing or empty."""
+    if not path.exists() or path.stat().st_size == 0:
+        raise ValueError(f"Missing or empty artifact: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def main() -> int:
+    errors: List[str] = []
+    warnings: List[str] = []
+
+    # 1. Verify merged_rules.json & group completeness
+    try:
+        merged_doc = check_json_file(MERGED_FILE)
+        groups = merged_doc.get("groups", {})
+        for g in EXPECTED_GROUPS:
+            if g not in groups:
+                errors.append(f"Missing group in merged_rules.json: {g}")
+            else:
+                total = sum(len(v) for v in groups[g].values())
+                if total == 0:
+                    warnings.append(f"Group has 0 entries: {g}")
+    except Exception as exc:
+        errors.append(str(exc))
+
+    # 2. Verify required subscription files
+    for fname in REQUIRED_SUB_FILES:
+        fpath = SUB_DIR / fname
+        try:
+            content = check_non_empty_file(fpath)
+            if fname.endswith(".json"):
+                json.loads(content)
+        except Exception as exc:
+            errors.append(str(exc))
+
+    # 3. Verify Mihomo profile structure & US strict policy group
+    mihomo_file = SUB_DIR / "mihomo-smart-routing.yaml"
+    if mihomo_file.exists():
+        m_text = mihomo_file.read_text(encoding="utf-8")
+        for required_token in ["proxy-groups:", "rules:", "🇺🇸 美国强制出口", "REJECT"]:
+            if required_token not in m_text:
+                errors.append(f"Mihomo profile missing expected token: {required_token}")
+
+    # 4. Verify Sing-box profile structure & US strict outbound
+    sb_file = SUB_DIR / "singbox-smart-routing.json"
+    if sb_file.exists():
+        try:
+            sb_doc = json.loads(sb_file.read_text(encoding="utf-8"))
+            out_tags = [o.get("tag") for o in sb_doc.get("outbounds", []) if isinstance(o, dict)]
+            for tag in ["🇺🇸 美国强制出口", "🚀 延迟最低代理", "🇨🇳 国内直连", "block", "direct"]:
+                if tag not in out_tags:
+                    errors.append(f"Sing-box profile missing outbound tag: {tag}")
+        except Exception as exc:
+            errors.append(f"Sing-box JSON parse error: {exc}")
+
+    # 5. Verify v2rayN / Xray routing & DNS files
+    v2_route_file = SUB_DIR / "v2rayn-smart-routing.json"
+    v2_dns_file = SUB_DIR / "v2rayn-dns.json"
+    if v2_route_file.exists():
+        try:
+            v2_doc = json.loads(v2_route_file.read_text(encoding="utf-8"))
+            if not v2_doc.get("rules"):
+                errors.append("v2rayn-smart-routing.json has empty rules array.")
+        except Exception as exc:
+            errors.append(f"v2rayn-smart-routing.json error: {exc}")
+
+    if v2_dns_file.exists():
+        try:
+            dns_doc = json.loads(v2_dns_file.read_text(encoding="utf-8"))
+            out_protos = [o.get("protocol") for o in dns_doc.get("outbounds", []) if isinstance(o, dict)]
+            if "dns" not in out_protos:
+                errors.append("v2rayn-dns.json missing 'dns' protocol outbound.")
+        except Exception as exc:
+            errors.append(f"v2rayn-dns.json error: {exc}")
+
+    for w in warnings:
+        print(f"[WARN] {w}")
+
+    if errors:
+        for e in errors:
+            print(f"[ERROR] {e}", file=sys.stderr)
+        return 1
+
+    print("All build verification checks PASSED.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
