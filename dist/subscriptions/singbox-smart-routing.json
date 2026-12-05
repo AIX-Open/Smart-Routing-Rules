@@ -421,37 +421,6 @@
         ]
       },
       {
-        "outbound": "🚀 延迟最低代理",
-        "domain_suffix": [
-          "1drv.com",
-          "azure.com",
-          "azureedge.net",
-          "live.com",
-          "live.net",
-          "microsoft.com",
-          "microsoft365.com",
-          "microsoftstore.com",
-          "msftconnecttest.com",
-          "msftncsi.com",
-          "nuget.org",
-          "office.com",
-          "office.net",
-          "office365.com",
-          "onedrive.com",
-          "outlook.com",
-          "outlook.office.com",
-          "sharepoint.com",
-          "skype.com",
-          "teams.microsoft.com",
-          "visualstudio.com",
-          "windows.com",
-          "windows.net",
-          "windowsupdate.com",
-          "xbox.com",
-          "xboxlive.com"
-        ]
-      },
-      {
         "outbound": "🇺🇸 美国强制出口",
         "domain_suffix": [
           "byteoversea.com",
@@ -502,6 +471,37 @@
           "91.108.8.0/22"
         ],
         "outbound": "🇺🇸 美国强制出口"
+      },
+      {
+        "outbound": "direct",
+        "domain_suffix": [
+          "1drv.com",
+          "azure.com",
+          "azureedge.net",
+          "live.com",
+          "live.net",
+          "microsoft.com",
+          "microsoft365.com",
+          "microsoftstore.com",
+          "msftconnecttest.com",
+          "msftncsi.com",
+          "nuget.org",
+          "office.com",
+          "office.net",
+          "office365.com",
+          "onedrive.com",
+          "outlook.com",
+          "outlook.office.com",
+          "sharepoint.com",
+          "skype.com",
+          "teams.microsoft.com",
+          "visualstudio.com",
+          "windows.com",
+          "windows.net",
+          "windowsupdate.com",
+          "xbox.com",
+          "xboxlive.com"
+        ]
       },
       {
         "outbound": "🏦 金融与银行分流",
