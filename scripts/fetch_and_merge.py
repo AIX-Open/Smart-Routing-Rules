@@ -25,6 +25,7 @@ GROUP_FILES: Dict[str, str] = {
     "openai_us_strict": "openai_us_strict.txt",
     "anthropic_us_strict": "anthropic_us_strict.txt",
     "ai_other_us_strict": "ai_other_us_strict.txt",
+    "microsoft_proxy": "microsoft_proxy.txt",
     "social_us_strict": "social_us_strict.txt",
     "finance_trading": "finance_trading.txt",
     "bank_us": "bank_us.txt",
