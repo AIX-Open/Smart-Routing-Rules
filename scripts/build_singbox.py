@@ -141,10 +141,12 @@ def main() -> int:
         "openai_us_strict",
         "anthropic_us_strict",
         "ai_other_us_strict",
+        "microsoft_proxy",
         "social_us_strict",
     ]
     for g in us_strict_groups:
-        custom_route_rules.extend(group_to_route_rules(groups.get(g, {}), "🇺🇸 美国强制出口"))
+        target = "🚀 延迟最低代理" if g == "microsoft_proxy" else "🇺🇸 美国强制出口"
+        custom_route_rules.extend(group_to_route_rules(groups.get(g, {}), target))
 
     for g in ["finance_trading", "bank_digital"]:
         custom_route_rules.extend(group_to_route_rules(groups.get(g, {}), "🏦 金融与银行分流"))
