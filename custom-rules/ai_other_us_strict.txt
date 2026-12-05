@@ -1,0 +1,15 @@
+# 强制代理规则 - AI 服务扩展专组 -> 美国IP节点出口/落地（否则阻断）
+# 覆盖：ChatGPT / OpenAI Codex / Claude / Claude Code / Google Gemini / Chrome / Google AI Studio /
+# Antigravity / Gemini CLI / Grok / Grok Bot / Mues / Meta相关 / Hermes Agent / OpenClaw / Apple 智能
+
+geosite:google-gemini
+domain:grok.com
+domain:x.ai
+domain:meta.ai
+domain:llama.com
+domain:cursor.com
+domain:cursor.sh
+domain:apple-relay.cloudflare.com
+domain:apple-relay.fastly-edge.com
+domain:guzzoni.apple.com
+domain:smoot.apple.com
