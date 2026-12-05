@@ -79,6 +79,10 @@
 
 ```
 
+### 故障排查：v2rayN 切换后延迟为 -1
+
+如果切换到本规则后 v2rayN 日志出现 `geosite-category-news` 返回 `404 Not Found`，请更新订阅并确认规则列表不再包含 `geosite:category-news`。该标签已从通用海外规则中移除。其他 `geosite-*` 下载失败时，请依据日志中的第一个 `FATAL` 错误检查对应远程规则集；后续 `context canceled` 通常是路由初始化中止后的连带错误。
+
 ### 第三步：导入与启用建议
 
 * **v2rayN / Xray**：在路由设置中导入 `v2rayn-smart-routing.json`，域名解析策略建议选择 `IPIfNonMatch`，并按需结合 `v2rayn-dns.json` 配置防泄漏 DNS 与出站标签。
