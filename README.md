@@ -1,2 +1,52 @@
-# Repository-name
-Automated smart routing rules and remote subscriptions for multi-proxy clients (v2rayN, Clash, Sing-box, Surge, etc.), powered by blackmatrix7.
+# Smart-Routing-Rules
+
+基于上游规则源与自定义业务规则自动合并、校验并构建的多客户端智能路由与零泄漏 DNS 订阅方案，支持 **v2rayN (Xray-core)**、**Mihomo (Clash Meta)** 与 **Sing-box**，每 24 小时自动同步与更新。
+
+## 核心分流架构
+
+- **黄金优先级与严格锁区**：Google、OpenAI、Anthropic、其他海外 AI 与美区社交服务优先匹配美国出口策略，降低跨区风控与地区限制风险。
+- **金融与分国别银行**：独立划分交易平台、数字银行及美/港/英（GB/SG/HK）等银行分流策略，避免金融业务混入通用延迟测速组引发异常校验。
+- **国内直连与防泄漏 DNS**：CN 域名/IP 与私有网段直连，流媒体与通用流量走分流/延迟优选组，配合加密 DNS 与端口劫持收敛解析路径，减少 DNS 泄漏。
+- **全自动流水线**：
+  1. 定时拉取上游规则源缓存至 `upstream-cache/`
+  2. 合并、清洗、去重 `custom-rules/`（13 个业务规则文件）与上游规则，输出中间态与体检报告至 `build-cache/`
+  3. 结合 `templates/`（Mihomo、Sing-box、v2rayN DNS 模板）构建多端规则与配置，通过质量门禁校验并回写至 `dist/` 与 `dist/subscriptions/`
+
+## 客户端订阅链接（`main` 分支 Raw）
+
+- **Mihomo (Clash Meta) 完整配置**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml`
+- **Sing-box 完整配置**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json`
+- **v2rayN / Xray 路由规则**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json`
+- **v2rayN / Xray 防泄漏 DNS 配置**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json`
+- **Base64 订阅索引**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/index-base64.txt`
+- **构建清单（SHA-256 与统计）**：
+  `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/BUILD_MANIFEST.md`
+
+## 目录结构
+
+- `custom-rules/`：13 个自定义分流业务规则文件
+- `templates/`：Mihomo、Sing-box 与 v2rayN DNS 模板
+- `scripts/`：合并校验、多端构建、订阅聚合与质量门禁 Python 脚本
+- `.github/workflows/`：24 小时自动拉取上游与自动构建发布工作流
+- `build-cache/`：中间规则清单、交集检查与合并体检报告
+- `dist/` 与 `dist/subscriptions/`：各客户端构建产物与对外订阅文件
+
+## 致谢
+
+- **上游规则仓库维护者**（如 `blackmatrix7`、Loyalsoldier、DustinWin 等）：感谢长期高质量维护与高频更新的规则生态，为分流体系提供坚实基础。
+- **Google**：感谢稳定的基础设施、开源工具链与检索支持，助力跨平台规则调研与自动化验证落地。
+- **Gemini**：感谢在目录规划、合并/构建/校验脚本编写与调试、模板语法排障以及文档梳理过程中的全程协同支持。
+
+## 后续优化与求指点
+
+欢迎各位大佬在 Issue 或实践中指正与赐教，重点关注方向包括：
+
+1. **节点匹配鲁棒性**：多订阅源下不同节点命名风格（国家简码、emoji、倍率标识等）对地区/银行策略组的匹配稳定性。
+2. **规则体积与客户端性能**：随规则规模增长，移动端与桌面端在内存占用、加载速度与远程规则集（SRS / Rule-Provider）之间的平衡。
+3. **规则交集与兜底精细化**：高优先级锁区/银行规则与直连、通用分流之间的交集判定与兜底策略细化。
+4. **发布与版本管理**：后续是否结合 GitHub Release / Tag 建立版本快照与变更记录。
