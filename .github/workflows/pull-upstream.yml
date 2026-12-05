@@ -1,0 +1,97 @@
+name: Step 1 - Pull Upstream Rule Repos (24h Auto)
+
+on:
+  schedule:
+    # 每 24 小时自动运行一次（UTC 02:00 = 北京时间 10:00）
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    # 支持在 GitHub Actions 界面手动触发测试
+
+permissions:
+  contents: write
+
+jobs:
+  pull-upstream:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare directories
+        run: |
+          mkdir -p upstream-cache/loyalsoldier
+          mkdir -p upstream-cache/metacubex
+          mkdir -p upstream-cache/dustinwin
+          mkdir -p upstream-cache/blackmatrix7
+          mkdir -p upstream-cache/adblock
+          mkdir -p upstream-cache/cn-cdn
+
+      - name: Pull Loyalsoldier GeoIP & GeoSite
+        run: |
+          set -e
+          curl -fsSL -L "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat" -o upstream-cache/loyalsoldier/geoip.dat
+          curl -fsSL -L "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat" -o upstream-cache/loyalsoldier/geosite.dat
+          ls -lh upstream-cache/loyalsoldier/
+
+      - name: Pull MetaCubeX Sing-box / Mihomo Rulesets
+        run: |
+          curl -fsSL -L "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs" -o upstream-cache/metacubex/geosite-cn.srs || echo "WARN: geosite-cn.srs download failed"
+          curl -fsSL -L "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs" -o upstream-cache/metacubex/geoip-cn.srs || echo "WARN: geoip-cn.srs download failed"
+          curl -fsSL -L "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/private.srs" -o upstream-cache/metacubex/geosite-private.srs || echo "WARN: geosite-private.srs download failed"
+          curl -fsSL -L "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/private.srs" -o upstream-cache/metacubex/geoip-private.srs || echo "WARN: geoip-private.srs download failed"
+          ls -lh upstream-cache/metacubex/
+
+      - name: Pull DustinWin Ruleset Geodata
+        run: |
+          curl -fsSL -L "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/master/cdnlist.txt" -o upstream-cache/dustinwin/cdnlist.txt || echo "WARN: dustinwin cdnlist.txt not found"
+          curl -fsSL -L "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/master/cn.txt" -o upstream-cache/dustinwin/cn.txt || echo "WARN: dustinwin cn.txt not found"
+          curl -fsSL -L "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/master/direct-list.txt" -o upstream-cache/dustinwin/direct-list.txt || echo "WARN: dustinwin direct-list.txt not found"
+          ls -lh upstream-cache/dustinwin/
+
+      - name: Pull blackmatrix7 Core Rule-Providers (Ads / Privacy / Hijacking / ChinaMax)
+        run: |
+          BASE_BM7="https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash"
+          curl -fsSL -L "$BASE_BM7/Advertising/Advertising.yaml" -o upstream-cache/blackmatrix7/Advertising.yaml || echo "WARN: Advertising.yaml failed"
+          curl -fsSL -L "$BASE_BM7/AdvertisingLite/AdvertisingLite.yaml" -o upstream-cache/blackmatrix7/AdvertisingLite.yaml || echo "WARN: AdvertisingLite.yaml failed"
+          curl -fsSL -L "$BASE_BM7/Privacy/Privacy.yaml" -o upstream-cache/blackmatrix7/Privacy.yaml || echo "WARN: Privacy.yaml failed"
+          curl -fsSL -L "$BASE_BM7/Hijacking/Hijacking.yaml" -o upstream-cache/blackmatrix7/Hijacking.yaml || echo "WARN: Hijacking.yaml failed"
+          curl -fsSL -L "$BASE_BM7/ChinaMax/ChinaMax.yaml" -o upstream-cache/blackmatrix7/ChinaMax.yaml || echo "WARN: ChinaMax.yaml failed"
+          ls -lh upstream-cache/blackmatrix7/
+
+      - name: Pull Adblock & Anti-Hijack Lists (217heidai / anti-AD)
+        run: |
+          curl -fsSL -L "https://anti-ad.net/anti-ad-clash.yaml" -o upstream-cache/adblock/anti-ad-clash.yaml || echo "WARN: anti-ad-clash.yaml failed"
+          curl -fsSL -L "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockclash.list" -o upstream-cache/adblock/adblockclash.list || echo "WARN: adblockclash.list failed"
+          ls -lh upstream-cache/adblock/
+
+      - name: Pull CN-CDN & Raw-Domains Reference Lists
+        run: |
+          curl -fsSL -L "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/master/cncidr.txt" -o upstream-cache/cn-cdn/cncidr.txt || echo "WARN: cncidr.txt failed"
+          curl -fsSL -L "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/master/direct-list.txt" -o upstream-cache/cn-cdn/loyalsoldier-direct-list.txt || echo "WARN: loyalsoldier direct-list.txt failed"
+          ls -lh upstream-cache/cn-cdn/
+
+      - name: Generate pull report
+        run: |
+          {
+            echo "# Upstream Pull Report"
+            echo ""
+            echo "- Updated at (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')"
+            echo "- Schedule: Every 24 hours (02:00 UTC)"
+            echo ""
+            echo "## Downloaded Files"
+            find upstream-cache -maxdepth 3 -type f ! -name "PULL_REPORT.md" -exec ls -lh {} + | awk '{print "- `" $9 "` (" $5 ")"}'
+          } > upstream-cache/PULL_REPORT.md
+          cat upstream-cache/PULL_REPORT.md
+
+      - name: Commit and push pulled upstream files
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add upstream-cache/
+          if git diff --staged --quiet; then
+            echo "No upstream changes detected."
+          else
+            git commit -m "chore(upstream): sync upstream rule repositories [24h]"
+            git push
+          fi
