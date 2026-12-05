@@ -221,4 +221,25 @@
           "geosite-private",
           "geoip-private"
         ],
-        "outbound
+        "outbound": "🇨🇳 国内直连"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geoip-cn"
+        ],
+        "outbound": "🇨🇳 国内直连"
+      },
+      {
+        "rule_set": [
+          "geosite-google",
+          "geosite-openai",
+          "geosite-anthropic"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      }
+    ],
+    "final": "🚀 延迟最低代理",
+    "auto_detect_interface": true
+  }
+}
