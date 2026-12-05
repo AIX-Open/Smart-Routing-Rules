@@ -10,7 +10,7 @@
 - **🌐 国内直连与防泄漏 DNS**：CN 域名/IP 与私有网段直连，流媒体与通用流量走分流/延迟优选组，配合加密 DNS 与端口劫持收敛解析路径，减少 DNS 泄漏。
 - **⚙️ 全自动流水线**：
   1. 定时拉取上游规则源缓存至 `upstream-cache/`
-  2. 合并、清洗、去重 `custom-rules/`（13 个业务规则文件）与上游规则，输出中间态与体检报告至 `build-cache/`
+  2. 合并、清洗、去重 `custom-rules/`（含独立 Microsoft 全家桶规则）与上游规则，输出中间态与体检报告至 `build-cache/`
   3. 结合 `templates/`（Mihomo、Sing-box、v2rayN DNS 模板）构建多端规则与配置，通过质量门禁校验并回写至 `dist/` 与 `dist/subscriptions/`
 
 ## 📡 客户端接入指南
@@ -83,6 +83,10 @@
 
 如果切换到本规则后 v2rayN 日志出现 `geosite-category-news` 返回 `404 Not Found`，请更新订阅并确认规则列表不再包含 `geosite:category-news`。该标签已从通用海外规则中移除。其他 `geosite-*` 下载失败时，请依据日志中的第一个 `FATAL` 错误检查对应远程规则集；后续 `context canceled` 通常是路由初始化中止后的连带错误。
 
+### Microsoft 全家桶规则
+
+`custom-rules/microsoft_proxy.txt` 单独维护 Microsoft Store、Windows Update、Microsoft 365、OneDrive、Outlook、Teams、Xbox、Azure 等域名。构建时，v2rayN、Mihomo、Sing-box 均将该组路由为 `direct`，并置于宽泛 CN 规则之前；该规则不包含阻断动作。修改此文件后运行 Step 2 构建工作流，再更新对应客户端订阅，规则才会生效。
+
 ### 第三步：导入与启用建议
 
 * **v2rayN / Xray**：在路由设置中导入 `v2rayn-smart-routing.json`，域名解析策略建议选择 `IPIfNonMatch`，并按需结合 `v2rayn-dns.json` 配置防泄漏 DNS 与出站标签。
@@ -90,7 +94,7 @@
 
 ## 📁 目录结构
 
-* `custom-rules/`：13 个自定义分流业务规则文件
+* `custom-rules/`：自定义分流规则文件，包括独立的 `microsoft_proxy.txt`
 * `templates/`：Mihomo、Sing-box 与 v2rayN DNS 模板
 * `scripts/`：合并校验、多端构建、订阅聚合与质量门禁 Python 脚本
 * `.github/workflows/`：24 小时自动拉取上游与自动构建发布工作流
