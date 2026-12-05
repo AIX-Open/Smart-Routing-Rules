@@ -433,7 +433,6 @@
     "outboundTag": "proxy",
     "enabled": true,
     "domain": [
-      "geosite:category-news",
       "geosite:cloudflare",
       "geosite:geolocation-!cn",
       "geosite:nvidia",

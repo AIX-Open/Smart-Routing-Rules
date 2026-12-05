@@ -1,15 +1,15 @@
 # Build & Subscription Manifest
 
-- Built at (UTC): 2026-12-05 20:20:09
+- Built at (UTC): 2026-12-05 22:03:04
 - Subscription files ready: 4
 
 ## Subscription Endpoints (`dist/subscriptions/`)
 
-- `index-base64.txt` — `209` bytes | sha256: `9ce6e461ec3cf9bd...`
-- `mihomo-smart-routing.yaml` — `21144` bytes | sha256: `37fe244cc781404d...`
+- `index-base64.txt` — `209` bytes | sha256: `f78b3c3d7b1a17d4...`
+- `mihomo-smart-routing.yaml` — `21092` bytes | sha256: `9377f30f61dbdc50...`
 - `singbox-smart-routing.json` — `15580` bytes | sha256: `122720cb85b0ca5f...`
 - `v2rayn-dns.json` — `1066` bytes | sha256: `0d46099c5f3627c5...`
-- `v2rayn-smart-routing.json` — `11532` bytes | sha256: `e7de119a5403e21e...`
+- `v2rayn-smart-routing.json` — `11501` bytes | sha256: `076fad08d23b72f4...`
 
 ## Custom Rule Group Totals
 
@@ -25,4 +25,4 @@
 - `bank_digital`: 9 normalized entries
 - `cn_direct_override`: 17 normalized entries
 - `streaming_general`: 19 normalized entries
-- `global_geoip_fine`: 16 normalized entries
+- `global_geoip_fine`: 15 normalized entries

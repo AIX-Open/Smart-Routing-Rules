@@ -1,6 +1,6 @@
 # Merge & Validation Report
 
-- Generated at (UTC): 2026-12-05 20:20:09
+- Generated at (UTC): 2026-12-05 22:03:04
 - Total custom groups: 13
 - Invalid entries skipped: 0
 - Cross-group overlapping rules: 21
@@ -19,7 +19,7 @@
 - `bank_digital`: **9** (domain_suffix=9)
 - `cn_direct_override`: **17** (domain_suffix=7, geoip=2, geosite=4, ip_cidr=4)
 - `streaming_general`: **19** (domain_suffix=15, geosite=4)
-- `global_geoip_fine`: **16** (domain_suffix=9, geoip=3, geosite=4)
+- `global_geoip_fine`: **15** (domain_suffix=9, geoip=3, geosite=3)
 
 ## Upstream Source Counts
 

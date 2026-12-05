@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05 20:20:09",
+  "generated_at_utc": "2026-12-05 22:03:04",
   "groups": {
     "google_us_strict": {
       "domain_suffix": [
@@ -396,7 +396,6 @@
         "sg"
       ],
       "geosite": [
-        "category-news",
         "cloudflare",
         "geolocation-!cn",
         "nvidia"

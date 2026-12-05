@@ -388,7 +388,6 @@ rules:
   - "DOMAIN-SUFFIX,threads.net,🚀 延迟最低代理"
   - "DOMAIN-SUFFIX,ttvnw.net,🚀 延迟最低代理"
   - "DOMAIN-SUFFIX,twitch.tv,🚀 延迟最低代理"
-  - "GEOSITE,category-news,🚀 延迟最低代理"
   - "GEOSITE,cloudflare,🚀 延迟最低代理"
   - "GEOSITE,geolocation-!cn,🚀 延迟最低代理"
   - "GEOSITE,nvidia,🚀 延迟最低代理"
