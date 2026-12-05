@@ -1,0 +1,28 @@
+# 强制代理规则 - Anthropic 全家桶专组 -> 美国IP节点出口/落地（否则阻断）
+
+geosite:anthropic
+domain:anthropic.com
+domain:claude.ai
+domain:claude.com
+domain:claude.app
+domain:claudeusercontent.com
+domain:claudemcpclient.com
+domain:anthropic.auth0.com
+domain:auth0.com
+domain:statsigapi.net
+domain:featuregates.org
+domain:intercom.io
+domain:intercomcdn.com
+domain:sentry.io
+domain:datadoghq.com
+domain:segment.io
+domain:stripe.com
+domain:launchdarkly.com
+domain:arkoselabs.com
+domain:hcaptcha.com
+domain:recaptcha.net
+full:storage.googleapis.com
+
+# IPv4 / IPv6
+160.79.104.0/21
+2607:6bc0::/32
