@@ -1,0 +1,63 @@
+name: Step 2 - Build Rules & Multi-Client Subscriptions
+
+on:
+  schedule:
+    # 每天 UTC 02:30（北京时间 10:30）运行，晚于 02:00 的上游拉取任务 30 分钟
+    - cron: "30 2 * * *"
+  workflow_run:
+    workflows: ["Step 1 - Pull Upstream Rule Repos (24h Auto)"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-subscriptions:
+    runs-on: ubuntu-latest
+    # 如果是 workflow_run 触发，仅在 Step 1 成功后执行；定时或手动触发则直接执行
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Merge and validate custom & upstream rules
+        run: python3 scripts/fetch_and_merge.py
+
+      - name: Build Mihomo (Clash Meta) rules and profile
+        run: python3 scripts/build_mihomo.py
+
+      - name: Build Sing-box rulesets and profile
+        run: python3 scripts/build_singbox.py
+
+      - name: Build v2rayN (Xray-core) routing and DNS configs
+        run: python3 scripts/build_xray_v2rayn.py
+
+      - name: Aggregate subscription artifacts and manifest
+        run: python3 scripts/build_subscriptions.py
+
+      - name: Verify build integrity and quality gate
+        run: python3 scripts/verify_build.py
+
+      - name: Commit and push built artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build-cache/ dist/
+          if git diff --staged --quiet; then
+            echo "No changes in build-cache/ or dist/ to commit."
+          else
+            git commit -m "chore(build): update merged rules and client subscriptions [24h]"
+            git push origin HEAD:main
+          fi
