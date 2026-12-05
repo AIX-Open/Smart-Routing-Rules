@@ -95,11 +95,12 @@ def main() -> None:
         "openai_us_strict",
         "anthropic_us_strict",
         "ai_other_us_strict",
-        "microsoft_proxy",
         "social_us_strict",
     ]
     for g in us_strict_groups:
         ordered_rules.extend(group_to_inline_rules(g, groups.get(g, {}), "🇺🇸 美国强制出口"))
+
+    ordered_rules.extend(group_to_inline_rules("microsoft_proxy", groups.get("microsoft_proxy", {}), "DIRECT"))
 
     # Layer 5: Finance & Country Banks
     for g in ["finance_trading", "bank_digital"]:
