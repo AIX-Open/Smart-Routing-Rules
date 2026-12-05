@@ -1,0 +1,10 @@
+# 银行 - 美国银行 -> 代理美国节点 (US)
+
+domain:chase.com
+domain:jpmorgan.com
+domain:bankofamerica.com
+domain:wellsfargo.com
+domain:citibank.com
+domain:citi.com
+domain:capitalone.com
+domain:americanexpress.com
