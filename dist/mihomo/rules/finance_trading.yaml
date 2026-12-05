@@ -1,0 +1,10 @@
+payload:
+  - 'DOMAIN-SUFFIX,coinglass.com'
+  - 'DOMAIN-SUFFIX,coinmarketcap.com'
+  - 'DOMAIN-SUFFIX,firstrade.com'
+  - 'DOMAIN-SUFFIX,futunn.com'
+  - 'DOMAIN-SUFFIX,ibkr.com'
+  - 'DOMAIN-SUFFIX,interactivebrokers.com'
+  - 'DOMAIN-SUFFIX,moomoo.com'
+  - 'DOMAIN-SUFFIX,schwab.com'
+  - 'DOMAIN-SUFFIX,tradingview.com'

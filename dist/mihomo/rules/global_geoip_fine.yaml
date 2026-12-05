@@ -1,0 +1,10 @@
+payload:
+  - 'DOMAIN-SUFFIX,cloudflare.com'
+  - 'DOMAIN-SUFFIX,geforce.com'
+  - 'DOMAIN-SUFFIX,nvidia.com'
+  - 'DOMAIN-SUFFIX,pages.dev'
+  - 'DOMAIN-SUFFIX,proton.me'
+  - 'DOMAIN-SUFFIX,protonmail.com'
+  - 'DOMAIN-SUFFIX,tuta.com'
+  - 'DOMAIN-SUFFIX,tutanota.com'
+  - 'DOMAIN-SUFFIX,workers.dev'

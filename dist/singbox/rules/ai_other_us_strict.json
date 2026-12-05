@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "apple-relay.cloudflare.com",
+        "apple-relay.fastly-edge.com",
+        "cursor.com",
+        "cursor.sh",
+        "grok.com",
+        "guzzoni.apple.com",
+        "llama.com",
+        "meta.ai",
+        "smoot.apple.com",
+        "x.ai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "americanexpress.com",
+        "bankofamerica.com",
+        "capitalone.com",
+        "chase.com",
+        "citi.com",
+        "citibank.com",
+        "jpmorgan.com",
+        "wellsfargo.com"
+      ]
+    }
+  ]
+}

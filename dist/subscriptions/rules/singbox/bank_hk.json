@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "airstarbank.com",
+        "bank.za.group",
+        "bochk.com",
+        "hangseng.com",
+        "hkbea.com",
+        "hsbc.com.hk",
+        "mox.com",
+        "za.group"
+      ]
+    }
+  ]
+}

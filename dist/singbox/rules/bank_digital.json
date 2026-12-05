@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "dbs.com",
+        "dbs.com.sg",
+        "ifastgb.com",
+        "monzo.com",
+        "n26.com",
+        "ocbc.com",
+        "revolut.com",
+        "starlingbank.com",
+        "wise.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "coinglass.com",
+        "coinmarketcap.com",
+        "firstrade.com",
+        "futunn.com",
+        "ibkr.com",
+        "interactivebrokers.com",
+        "moomoo.com",
+        "schwab.com",
+        "tradingview.com"
+      ]
+    }
+  ]
+}

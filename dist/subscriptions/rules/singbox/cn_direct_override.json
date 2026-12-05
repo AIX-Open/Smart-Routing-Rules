@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "alidns.com",
+        "binance.com",
+        "binance.info",
+        "binance.me",
+        "binance.org",
+        "bnbstatic.com",
+        "doh.pub"
+      ],
+      "ip_cidr": [
+        "1.12.12.12/32",
+        "119.29.29.29/32",
+        "223.5.5.5/32",
+        "223.6.6.6/32"
+      ]
+    }
+  ]
+}

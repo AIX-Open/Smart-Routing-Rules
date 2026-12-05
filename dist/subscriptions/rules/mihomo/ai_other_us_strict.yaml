@@ -1,0 +1,11 @@
+payload:
+  - 'DOMAIN-SUFFIX,apple-relay.cloudflare.com'
+  - 'DOMAIN-SUFFIX,apple-relay.fastly-edge.com'
+  - 'DOMAIN-SUFFIX,cursor.com'
+  - 'DOMAIN-SUFFIX,cursor.sh'
+  - 'DOMAIN-SUFFIX,grok.com'
+  - 'DOMAIN-SUFFIX,guzzoni.apple.com'
+  - 'DOMAIN-SUFFIX,llama.com'
+  - 'DOMAIN-SUFFIX,meta.ai'
+  - 'DOMAIN-SUFFIX,smoot.apple.com'
+  - 'DOMAIN-SUFFIX,x.ai'

@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "barclays.co.uk",
+        "barclays.com",
+        "hsbc.co.uk",
+        "lloydsbank.com",
+        "natwest.com",
+        "sc.com"
+      ]
+    }
+  ]
+}

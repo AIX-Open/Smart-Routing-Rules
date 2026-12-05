@@ -1,0 +1,10 @@
+payload:
+  - 'DOMAIN-SUFFIX,dbs.com'
+  - 'DOMAIN-SUFFIX,dbs.com.sg'
+  - 'DOMAIN-SUFFIX,ifastgb.com'
+  - 'DOMAIN-SUFFIX,monzo.com'
+  - 'DOMAIN-SUFFIX,n26.com'
+  - 'DOMAIN-SUFFIX,ocbc.com'
+  - 'DOMAIN-SUFFIX,revolut.com'
+  - 'DOMAIN-SUFFIX,starlingbank.com'
+  - 'DOMAIN-SUFFIX,wise.com'

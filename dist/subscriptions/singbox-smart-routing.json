@@ -1,0 +1,621 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_proxy",
+        "address": "https://1.1.1.1/dns-query",
+        "address_resolver": "dns_direct",
+        "detour": "🚀 延迟最低代理"
+      },
+      {
+        "tag": "dns_us",
+        "address": "https://8.8.8.8/dns-query",
+        "address_resolver": "dns_direct",
+        "detour": "🇺🇸 美国强制出口"
+      },
+      {
+        "tag": "dns_direct",
+        "address": "https://223.5.5.5/dns-query",
+        "detour": "direct"
+      },
+      {
+        "tag": "dns_fakeip",
+        "address": "fakeip"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "Direct",
+        "server": "dns_direct"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geosite-private"
+        ],
+        "server": "dns_direct"
+      },
+      {
+        "rule_set": [
+          "geosite-google",
+          "geosite-openai",
+          "geosite-anthropic"
+        ],
+        "server": "dns_us"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "dns_fakeip"
+      }
+    ],
+    "fakeip": {
+      "enabled": true,
+      "inet4_range": "198.18.0.0/15",
+      "inet6_range": "fc00::/18"
+    },
+    "final": "dns_proxy",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": true,
+      "sniff_override_destination": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "🚀 延迟最低代理",
+      "outbounds": [
+        "⚡ 自动测速",
+        "🇺🇸 美国强制出口",
+        "🇭🇰 香港节点组",
+        "🇬🇧 英国银行组(GB/SG/HK)",
+        "direct"
+      ],
+      "default": "⚡ 自动测速"
+    },
+    {
+      "type": "urltest",
+      "tag": "⚡ 自动测速",
+      "outbounds": [],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇺🇸 美国强制出口",
+      "outbounds": [
+        "block"
+      ],
+      "default": "block"
+    },
+    {
+      "type": "selector",
+      "tag": "🇭🇰 香港节点组",
+      "outbounds": [
+        "🚀 延迟最低代理",
+        "direct"
+      ],
+      "default": "🚀 延迟最低代理"
+    },
+    {
+      "type": "selector",
+      "tag": "🇬🇧 英国银行组(GB/SG/HK)",
+      "outbounds": [
+        "🚀 延迟最低代理",
+        "direct"
+      ],
+      "default": "🚀 延迟最低代理"
+    },
+    {
+      "type": "selector",
+      "tag": "🏦 金融与银行分流",
+      "outbounds": [
+        "🚀 延迟最低代理",
+        "🇺🇸 美国强制出口",
+        "🇭🇰 香港节点组",
+        "🇬🇧 英国银行组(GB/SG/HK)",
+        "direct"
+      ],
+      "default": "🚀 延迟最低代理"
+    },
+    {
+      "type": "selector",
+      "tag": "🇨🇳 国内直连",
+      "outbounds": [
+        "direct",
+        "🚀 延迟最低代理"
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+  "route": {
+    "rule_set": [
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs",
+        "download_detour": "🚀 延迟最低代理"
+      },
+      {
+        "tag": "geosite-private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/private.srs",
+        "download_detour": "direct"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs",
+        "download_detour": "🚀 延迟最低代理"
+      },
+      {
+        "tag": "geoip-private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/private.srs",
+        "download_detour": "direct"
+      },
+      {
+        "tag": "geosite-google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs",
+        "download_detour": "🚀 延迟最低代理"
+      },
+      {
+        "tag": "geosite-openai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/openai.srs",
+        "download_detour": "🚀 延迟最低代理"
+      },
+      {
+        "tag": "geosite-anthropic",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/anthropic.srs",
+        "download_detour": "🚀 延迟最低代理"
+      }
+    ],
+    "rules": [
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "network": "udp",
+        "port": 443,
+        "outbound": "block"
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain_suffix": [
+          "ai.google.dev",
+          "aistudio.google.com",
+          "alkalimakersuite-pa.clients6.google.com",
+          "android.com",
+          "antigravity.google",
+          "cloud.google.com",
+          "console.cloud.google.com",
+          "deepmind.com",
+          "deepmind.google",
+          "doubleclick.net",
+          "firebase.google.com",
+          "firebaseio.com",
+          "g.co",
+          "gemini.google.com",
+          "generativelanguage.googleapis.com",
+          "ggpht.com",
+          "gmail.com",
+          "goo.gl",
+          "google-analytics.com",
+          "google.co.jp",
+          "google.co.uk",
+          "google.com",
+          "google.com.hk",
+          "google.com.sg",
+          "googleapis.com",
+          "googleblog.com",
+          "googlemail.com",
+          "googlesyndication.com",
+          "googletagmanager.com",
+          "googleusercontent.com",
+          "googlevideo.com",
+          "gstatic.com",
+          "gvt1.com",
+          "gvt2.com",
+          "gvt3.com",
+          "idx.google.com",
+          "jules.google.com",
+          "labs.google",
+          "makersuite.google.com",
+          "notebooklm.google.com",
+          "recaptcha.net",
+          "withgoogle.com",
+          "xn--ngstr-lra8j.com",
+          "youtu.be",
+          "youtube.com",
+          "ytimg.com"
+        ]
+      },
+      {
+        "ip_cidr": [
+          "108.177.0.0/17",
+          "142.250.0.0/15",
+          "172.217.0.0/16",
+          "172.253.0.0/16",
+          "173.194.0.0/16",
+          "2001:4860:4860::8844/128",
+          "2001:4860:4860::8888/128",
+          "209.85.128.0/17",
+          "216.239.32.0/19",
+          "216.58.192.0/19",
+          "2600:1900::/28",
+          "2607:f8b0::/32",
+          "2a00:1450::/32",
+          "2c0f:fb50::/32",
+          "34.0.0.0/9",
+          "35.184.0.0/13",
+          "35.192.0.0/12",
+          "35.208.0.0/12",
+          "35.224.0.0/12",
+          "35.240.0.0/13",
+          "64.233.160.0/19",
+          "66.102.0.0/20",
+          "66.249.64.0/19",
+          "72.14.192.0/18",
+          "74.125.0.0/16",
+          "8.34.208.0/20",
+          "8.35.192.0/20",
+          "8.8.4.4/32",
+          "8.8.8.8/32"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain_suffix": [
+          "arkoselabs.com",
+          "auth0.com",
+          "auth0.openai.com",
+          "auth0app.com",
+          "browser-intake-datadoghq.com",
+          "chat.com",
+          "chatgpt.com",
+          "chatgpt.livekit.cloud",
+          "chatgpt.site",
+          "client-api.arkoselabs.com",
+          "crixet.com",
+          "datadoghq.com",
+          "featuregates.org",
+          "hcaptcha.com",
+          "host.livekit.cloud",
+          "intercom.io",
+          "intercomcdn.com",
+          "launchdarkly.com",
+          "o33249.ingest.sentry.io",
+          "o33249.ingest.us.sentry.io",
+          "oaistatic.com",
+          "oaistatsig.com",
+          "oaiusercontent.com",
+          "observeit.net",
+          "openai-api.arkoselabs.com",
+          "openai.com",
+          "openai.org",
+          "openai.qualtrics.com",
+          "openaiapi-site.azureedge.net",
+          "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
+          "openaicom.imgix.net",
+          "openaicomproductionae4b.blob.core.windows.net",
+          "production-openaicom-storage.azureedge.net",
+          "recaptcha.net",
+          "searchgpt.com",
+          "segment.io",
+          "sentry.io",
+          "sora.com",
+          "statsigapi.net",
+          "stripe.com",
+          "turn.livekit.cloud"
+        ]
+      },
+      {
+        "ip_cidr": [
+          "13.65.176.224/28",
+          "132.196.86.0/24",
+          "172.182.202.0/25",
+          "172.182.207.0/25",
+          "20.171.206.0/24",
+          "20.171.207.0/24",
+          "23.98.142.176/28",
+          "40.84.180.224/28",
+          "52.230.152.0/24",
+          "74.7.227.0/25",
+          "74.7.228.0/25",
+          "74.7.230.0/25",
+          "74.7.231.0/25",
+          "74.7.232.0/25",
+          "74.7.241.0/25",
+          "74.7.242.0/25",
+          "74.7.243.0/25",
+          "74.7.244.0/25"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain": [
+          "storage.googleapis.com"
+        ],
+        "domain_suffix": [
+          "anthropic.auth0.com",
+          "anthropic.com",
+          "arkoselabs.com",
+          "auth0.com",
+          "claude.ai",
+          "claude.app",
+          "claude.com",
+          "claudemcpclient.com",
+          "claudeusercontent.com",
+          "datadoghq.com",
+          "featuregates.org",
+          "hcaptcha.com",
+          "intercom.io",
+          "intercomcdn.com",
+          "launchdarkly.com",
+          "recaptcha.net",
+          "segment.io",
+          "sentry.io",
+          "statsigapi.net",
+          "stripe.com"
+        ]
+      },
+      {
+        "ip_cidr": [
+          "160.79.104.0/21",
+          "2607:6bc0::/32"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain_suffix": [
+          "apple-relay.cloudflare.com",
+          "apple-relay.fastly-edge.com",
+          "cursor.com",
+          "cursor.sh",
+          "grok.com",
+          "guzzoni.apple.com",
+          "llama.com",
+          "meta.ai",
+          "smoot.apple.com",
+          "x.ai"
+        ]
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain_suffix": [
+          "byteoversea.com",
+          "discord.com",
+          "discord.gg",
+          "discordapp.com",
+          "facebook.com",
+          "fb.com",
+          "fbcdn.net",
+          "googlevideo.com",
+          "kakao.com",
+          "kakaocdn.net",
+          "line-apps.com",
+          "line.me",
+          "messenger.com",
+          "musical.ly",
+          "redd.it",
+          "reddit.com",
+          "redditmedia.com",
+          "sc-cdn.net",
+          "snapchat.com",
+          "snapkit.com",
+          "t.co",
+          "t.me",
+          "telegra.ph",
+          "telegram.org",
+          "tiktok.com",
+          "tiktokv.com",
+          "twimg.com",
+          "twitter.com",
+          "whatsapp.com",
+          "whatsapp.net",
+          "x.com",
+          "youtu.be",
+          "youtube.com",
+          "ytimg.com"
+        ]
+      },
+      {
+        "ip_cidr": [
+          "149.154.160.0/20",
+          "185.76.151.0/24",
+          "91.108.12.0/22",
+          "91.108.16.0/22",
+          "91.108.20.0/22",
+          "91.108.4.0/22",
+          "91.108.56.0/22",
+          "91.108.8.0/22"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      },
+      {
+        "outbound": "🏦 金融与银行分流",
+        "domain_suffix": [
+          "coinglass.com",
+          "coinmarketcap.com",
+          "firstrade.com",
+          "futunn.com",
+          "ibkr.com",
+          "interactivebrokers.com",
+          "moomoo.com",
+          "schwab.com",
+          "tradingview.com"
+        ]
+      },
+      {
+        "outbound": "🏦 金融与银行分流",
+        "domain_suffix": [
+          "dbs.com",
+          "dbs.com.sg",
+          "ifastgb.com",
+          "monzo.com",
+          "n26.com",
+          "ocbc.com",
+          "revolut.com",
+          "starlingbank.com",
+          "wise.com"
+        ]
+      },
+      {
+        "outbound": "🇺🇸 美国强制出口",
+        "domain_suffix": [
+          "americanexpress.com",
+          "bankofamerica.com",
+          "capitalone.com",
+          "chase.com",
+          "citi.com",
+          "citibank.com",
+          "jpmorgan.com",
+          "wellsfargo.com"
+        ]
+      },
+      {
+        "outbound": "🇭🇰 香港节点组",
+        "domain_suffix": [
+          "airstarbank.com",
+          "bank.za.group",
+          "bochk.com",
+          "hangseng.com",
+          "hkbea.com",
+          "hsbc.com.hk",
+          "mox.com",
+          "za.group"
+        ]
+      },
+      {
+        "outbound": "🇬🇧 英国银行组(GB/SG/HK)",
+        "domain_suffix": [
+          "barclays.co.uk",
+          "barclays.com",
+          "hsbc.co.uk",
+          "lloydsbank.com",
+          "natwest.com",
+          "sc.com"
+        ]
+      },
+      {
+        "outbound": "🇨🇳 国内直连",
+        "domain_suffix": [
+          "alidns.com",
+          "binance.com",
+          "binance.info",
+          "binance.me",
+          "binance.org",
+          "bnbstatic.com",
+          "doh.pub"
+        ]
+      },
+      {
+        "ip_cidr": [
+          "1.12.12.12/32",
+          "119.29.29.29/32",
+          "223.5.5.5/32",
+          "223.6.6.6/32"
+        ],
+        "outbound": "🇨🇳 国内直连"
+      },
+      {
+        "outbound": "🚀 延迟最低代理",
+        "domain_suffix": [
+          "cdninstagram.com",
+          "github.com",
+          "githubassets.com",
+          "githubusercontent.com",
+          "instagram.com",
+          "licdn.com",
+          "linkedin.com",
+          "pinimg.com",
+          "pinterest.com",
+          "sc-cdn.net",
+          "snapchat.com",
+          "threads.com",
+          "threads.net",
+          "ttvnw.net",
+          "twitch.tv"
+        ]
+      },
+      {
+        "outbound": "🚀 延迟最低代理",
+        "domain_suffix": [
+          "cloudflare.com",
+          "geforce.com",
+          "nvidia.com",
+          "pages.dev",
+          "proton.me",
+          "protonmail.com",
+          "tuta.com",
+          "tutanota.com",
+          "workers.dev"
+        ]
+      },
+      {
+        "rule_set": [
+          "geosite-private",
+          "geoip-private"
+        ],
+        "outbound": "🇨🇳 国内直连"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geoip-cn"
+        ],
+        "outbound": "🇨🇳 国内直连"
+      },
+      {
+        "rule_set": [
+          "geosite-google",
+          "geosite-openai",
+          "geosite-anthropic"
+        ],
+        "outbound": "🇺🇸 美国强制出口"
+      }
+    ],
+    "final": "🚀 延迟最低代理",
+    "auto_detect_interface": true
+  }
+}

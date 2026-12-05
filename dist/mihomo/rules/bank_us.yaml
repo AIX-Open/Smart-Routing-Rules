@@ -1,0 +1,9 @@
+payload:
+  - 'DOMAIN-SUFFIX,americanexpress.com'
+  - 'DOMAIN-SUFFIX,bankofamerica.com'
+  - 'DOMAIN-SUFFIX,capitalone.com'
+  - 'DOMAIN-SUFFIX,chase.com'
+  - 'DOMAIN-SUFFIX,citi.com'
+  - 'DOMAIN-SUFFIX,citibank.com'
+  - 'DOMAIN-SUFFIX,jpmorgan.com'
+  - 'DOMAIN-SUFFIX,wellsfargo.com'
