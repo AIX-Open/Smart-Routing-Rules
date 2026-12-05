@@ -95,6 +95,7 @@ def main() -> None:
         "openai_us_strict",
         "anthropic_us_strict",
         "ai_other_us_strict",
+        "microsoft_proxy",
         "social_us_strict",
     ]
     for g in us_strict_groups:
