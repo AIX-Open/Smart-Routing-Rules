@@ -1,0 +1,8 @@
+# 银行 - 英国银行 -> 代理 SG/GB/HK 策略组
+
+domain:barclays.co.uk
+domain:barclays.com
+domain:hsbc.co.uk
+domain:lloydsbank.com
+domain:natwest.com
+domain:sc.com
