@@ -1,0 +1,30 @@
+# Microsoft 全家桶代理规则
+# Microsoft Store / Windows Update / Microsoft 365 / OneDrive / Outlook / Teams / Xbox / Azure
+# 匹配后交由客户端 proxy 出站处理，跟随当前选择的代理节点；不设置阻断规则。
+
+domain:microsoft.com
+domain:microsoftstore.com
+domain:windows.com
+domain:windowsupdate.com
+domain:windows.net
+domain:live.com
+domain:live.net
+domain:office.com
+domain:office.net
+domain:office365.com
+domain:microsoft365.com
+domain:msftconnecttest.com
+domain:msftncsi.com
+domain:onedrive.com
+domain:1drv.com
+domain:sharepoint.com
+domain:outlook.com
+domain:outlook.office.com
+domain:teams.microsoft.com
+domain:skype.com
+domain:xbox.com
+domain:xboxlive.com
+domain:azure.com
+domain:azureedge.net
+domain:visualstudio.com
+domain:nuget.org
