@@ -1,0 +1,12 @@
+# 金融与交易平台 - 智能分流规则
+# 覆盖：盈透证券 / 嘉信理财 / 第一证券 / TradingView / moomoo / CoinMarketCap / CoinGlass
+
+domain:ibkr.com
+domain:interactivebrokers.com
+domain:schwab.com
+domain:firstrade.com
+domain:tradingview.com
+domain:moomoo.com
+domain:futunn.com
+domain:coinmarketcap.com
+domain:coinglass.com
