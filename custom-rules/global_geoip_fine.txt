@@ -1,9 +1,8 @@
 # 通用海外智能分流规则与 GEOIP 精细化
-# 覆盖：Cloudflare / Proton Mail / Tuta Mail / Apple Mail / 英伟达 / 新闻 / 海外网站/域名/IP段 + GEOIP (HK/SG/JP -> 代理)
+# 覆盖：Cloudflare / Proton Mail / Tuta Mail / Apple Mail / 英伟达 / 海外网站/域名/IP段 + GEOIP (HK/SG/JP -> 代理)
 
 geosite:cloudflare
 geosite:nvidia
-geosite:category-news
 geosite:geolocation-!cn
 domain:cloudflare.com
 domain:pages.dev
