@@ -8,6 +8,7 @@ from build-cache/merged_rules.json and templates/singbox-template.json.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -18,26 +19,41 @@ DIST_DIR = ROOT / "dist" / "singbox"
 RULES_OUT_DIR = DIST_DIR / "rules"
 
 
-def build_singbox_headless_ruleset(group_data: Dict[str, List[str]]) -> Dict[str, Any]:
-    """Build a Sing-box rule-set (version 2/3 compatible headless JSON) from group buckets."""
-    rule_obj: Dict[str, Any] = {}
+def load_json_strict(path: Path, label: str) -> Dict[str, Any]:
+    """Load and validate a JSON object file with clear error context."""
+    if not path.exists():
+        raise FileNotFoundError(f"[{label}] File not found: {path}")
+    raw = path.read_text(encoding="utf-8")
+    if not raw.strip():
+        raise ValueError(f"[{label}] File is empty: {path}")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"[{label}] Invalid JSON in {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"[{label}] Expected JSON object at root of {path}, got {type(data).__name__}")
+    return data
 
+
+def build_singbox_headless_ruleset(group_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Build a Sing-box rule-set headless JSON from group buckets."""
     domains: List[str] = []
     domain_suffixes: List[str] = []
     ip_cidrs: List[str] = []
 
-    for dom in group_data.get("full_domain", []):
-        if dom not in domains:
+    for dom in group_data.get("full_domain") or []:
+        if isinstance(dom, str) and dom and dom not in domains:
             domains.append(dom)
 
-    for dom in group_data.get("domain_suffix", []):
-        if dom not in domain_suffixes:
+    for dom in group_data.get("domain_suffix") or []:
+        if isinstance(dom, str) and dom and dom not in domain_suffixes:
             domain_suffixes.append(dom)
 
-    for cidr in group_data.get("ip_cidr", []):
-        if cidr not in ip_cidrs:
+    for cidr in group_data.get("ip_cidr") or []:
+        if isinstance(cidr, str) and cidr and cidr not in ip_cidrs:
             ip_cidrs.append(cidr)
 
+    rule_obj: Dict[str, Any] = {}
     if domains:
         rule_obj["domain"] = domains
     if domain_suffixes:
@@ -51,13 +67,13 @@ def build_singbox_headless_ruleset(group_data: Dict[str, List[str]]) -> Dict[str
     }
 
 
-def group_to_route_rules(group_data: Dict[str, List[str]], outbound_tag: str) -> List[Dict[str, Any]]:
+def group_to_route_rules(group_data: Dict[str, Any], outbound_tag: str) -> List[Dict[str, Any]]:
     """Convert non-geosite/geoip buckets into Sing-box route rules."""
     rules: List[Dict[str, Any]] = []
 
-    domains = group_data.get("full_domain", [])
-    domain_suffixes = group_data.get("domain_suffix", [])
-    ip_cidrs = group_data.get("ip_cidr", [])
+    domains = [d for d in (group_data.get("full_domain") or []) if isinstance(d, str) and d]
+    domain_suffixes = [d for d in (group_data.get("domain_suffix") or []) if isinstance(d, str) and d]
+    ip_cidrs = [c for c in (group_data.get("ip_cidr") or []) if isinstance(c, str) and c]
 
     if domains or domain_suffixes:
         d_rule: Dict[str, Any] = {"outbound": outbound_tag}
@@ -76,15 +92,25 @@ def group_to_route_rules(group_data: Dict[str, List[str]], outbound_tag: str) ->
     return rules
 
 
-def main() -> None:
-    if not MERGED_FILE.exists():
-        raise FileNotFoundError(f"Missing {MERGED_FILE}; run scripts/fetch_and_merge.py first.")
-    if not TEMPLATE_FILE.exists():
-        raise FileNotFoundError(f"Missing {TEMPLATE_FILE}.")
+def main() -> int:
+    try:
+        merged_doc = load_json_strict(MERGED_FILE, "merged_rules")
+        template_doc = load_json_strict(TEMPLATE_FILE, "singbox-template")
+    except Exception as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 1
+
+    raw_groups = merged_doc.get("groups")
+    if not isinstance(raw_groups, dict):
+        print("[ERROR] 'groups' in merged_rules.json is missing or not a dict.", file=sys.stderr)
+        return 1
+
+    groups: Dict[str, Dict[str, Any]] = {
+        k: (v if isinstance(v, dict) else {})
+        for k, v in raw_groups.items()
+    }
 
     RULES_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    merged_doc = json.loads(MERGED_FILE.read_text(encoding="utf-8"))
-    groups: Dict[str, Dict[str, List[str]]] = merged_doc.get("groups", {})
 
     # 1. Export headless rule-set JSON files for every group
     for gname, gdata in groups.items():
@@ -94,10 +120,19 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    # 2. Load template and inject custom routing rules in golden priority order
-    config: Dict[str, Any] = json.loads(TEMPLATE_FILE.read_text(encoding="utf-8"))
-    route_section = config.setdefault("route", {})
-    existing_rules: List[Dict[str, Any]] = route_section.get("rules", [])
+    # 2. Inject custom routing rules into template
+    config: Dict[str, Any] = dict(template_doc)
+    route_section = config.get("route")
+    if not isinstance(route_section, dict):
+        route_section = {}
+        config["route"] = route_section
+
+    existing_rules_raw = route_section.get("rules")
+    existing_rules: List[Dict[str, Any]] = (
+        [r for r in existing_rules_raw if isinstance(r, dict)]
+        if isinstance(existing_rules_raw, list)
+        else []
+    )
 
     custom_route_rules: List[Dict[str, Any]] = []
 
@@ -121,10 +156,9 @@ def main() -> None:
     custom_route_rules.extend(group_to_route_rules(groups.get("streaming_general", {}), "🚀 延迟最低代理"))
     custom_route_rules.extend(group_to_route_rules(groups.get("global_geoip_fine", {}), "🚀 延迟最低代理"))
 
-    # Insert custom rules right after hijack-dns & udp/443 block rules
     insert_idx = 0
     for idx, r in enumerate(existing_rules):
-        if r.get("action") == "hijack-dns" or r.get("port") == 443:
+        if r.get("action") == "hijack-dns" or str(r.get("port")) == "443":
             insert_idx = idx + 1
 
     merged_route_rules = (
@@ -135,12 +169,14 @@ def main() -> None:
     route_section["rules"] = merged_route_rules
     route_section["final"] = "🚀 延迟最低代理"
 
-    (DIST_DIR / "singbox-smart-routing.json").write_text(
+    out_profile = DIST_DIR / "singbox-smart-routing.json"
+    out_profile.write_text(
         json.dumps(config, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Built Sing-box rulesets ({len(groups)}) and profile with {len(merged_route_rules)} route rules.")
+    print(f"Built Sing-box rulesets ({len(groups)}) and profile ({out_profile}) with {len(merged_route_rules)} route rules.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
