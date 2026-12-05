@@ -1,6 +1,6 @@
 # Merge & Validation Report
 
-- Generated at (UTC): 2026-12-05 22:33:05
+- Generated at (UTC): 2026-12-05 22:33:39
 - Total custom groups: 13
 - Invalid entries skipped: 0
 - Cross-group overlapping rules: 22
