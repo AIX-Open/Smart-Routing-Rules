@@ -1,0 +1,20 @@
+# CN 强制直连与国内 CDN 优化补充列表
+# 覆盖：币安 (Binance) / 微信 / QQ / 抖音 / B站 / 微博等 CN 网站和自媒体 / 国内局域网 / 国内 IP / 国内域名 / 国内公共 DNS
+
+geosite:private
+geoip:private
+geosite:cn
+geoip:cn
+geosite:apple-cn
+geosite:microsoft@cn
+domain:binance.com
+domain:binance.me
+domain:bnbstatic.com
+domain:binance.info
+domain:binance.org
+domain:alidns.com
+domain:doh.pub
+223.5.5.5/32
+223.6.6.6/32
+119.29.29.29/32
+1.12.12.12/32
