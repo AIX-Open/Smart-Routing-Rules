@@ -165,6 +165,7 @@ def main() -> int:
         ("OpenAI 全家桶代理", "openai_us_strict"),
         ("Anthropic 全家桶代理", "anthropic_us_strict"),
         ("AI 服务扩展代理", "ai_other_us_strict"),
+        ("Microsoft 全家桶代理", "microsoft_proxy"),
         ("自媒体与社交代理", "social_us_strict"),
         ("金融与交易平台代理", "finance_trading"),
         ("美国银行代理", "bank_us"),
