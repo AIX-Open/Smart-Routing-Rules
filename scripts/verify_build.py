@@ -41,6 +41,8 @@ REQUIRED_SUB_FILES: List[str] = [
     "index-base64.txt",
 ]
 
+ALLOWED_V2RAYN_OUTBOUNDS = {"proxy", "direct", "block"}
+
 
 def check_json_file(path: Path) -> Dict[str, Any]:
     """Parse JSON file and fail loudly if invalid or empty."""
@@ -104,14 +106,24 @@ def main() -> int:
         except Exception as exc:
             errors.append(f"Sing-box JSON parse error: {exc}")
 
-    # 5. Verify v2rayN / Xray routing & DNS files
+    # 5. Verify v2rayN rule-set array & DNS config
     v2_route_file = SUB_DIR / "v2rayn-smart-routing.json"
     v2_dns_file = SUB_DIR / "v2rayn-dns.json"
     if v2_route_file.exists():
         try:
             v2_doc = json.loads(v2_route_file.read_text(encoding="utf-8"))
-            if not v2_doc.get("rules"):
-                errors.append("v2rayn-smart-routing.json has empty rules array.")
+            if not isinstance(v2_doc, list) or len(v2_doc) == 0:
+                errors.append("v2rayn-smart-routing.json must be a non-empty JSON rule array.")
+            else:
+                for idx, rule_item in enumerate(v2_doc):
+                    if not isinstance(rule_item, dict):
+                        errors.append(f"v2rayn-smart-routing.json rule[{idx}] is not an object.")
+                        continue
+                    tag = rule_item.get("outboundTag")
+                    if tag not in ALLOWED_V2RAYN_OUTBOUNDS:
+                        errors.append(
+                            f"v2rayn-smart-routing.json rule[{idx}] has invalid outboundTag: {tag}"
+                        )
         except Exception as exc:
             errors.append(f"v2rayn-smart-routing.json error: {exc}")
 
