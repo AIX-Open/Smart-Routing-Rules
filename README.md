@@ -12,7 +12,20 @@
   2. 合并、清洗、去重 `custom-rules/`（13 个业务规则文件）与上游规则，输出中间态与体检报告至 `build-cache/`
   3. 结合 `templates/`（Mihomo、Sing-box、v2rayN DNS 模板）构建多端规则与配置，通过质量门禁校验并回写至 `dist/` 与 `dist/subscriptions/`
 
-## 客户端订阅链接（`main` 分支 Raw）
+## 客户端接入指南
+
+### 第一步：配置基础 Geo / Ruleset 来源（推荐）
+
+为保证底层 `GeoIP` / `GeoSite` 数据库与远程规则集及时更新，可在客户端参数设置中填入以下基础来源（按客户端支持项填写）：
+
+- **Geo 文件来源（v2rayN / Xray 更新 `geoip.dat`、`geosite.dat`）**：
+  `https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/`
+- **sing-box ruleset 来源（`.srs` 远程规则集）**：
+  `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/`
+
+填写保存后，触发客户端「更新 Geo 文件 / 规则集」，等待更新完成后再进行下一步。
+
+### 第二步：导入本仓库订阅地址（`main` 分支 Raw URL）
 
 - **Mihomo (Clash Meta) 完整配置**：
   `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml`
@@ -26,6 +39,11 @@
   `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/index-base64.txt`
 - **构建清单（SHA-256 与统计）**：
   `https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/BUILD_MANIFEST.md`
+
+### 第三步：导入与启用建议
+
+- **v2rayN / Xray**：在路由设置中导入 `v2rayn-smart-routing.json`，域名解析策略建议选择 `IPIfNonMatch`，并按需结合 `v2rayn-dns.json` 配置防泄漏 DNS 与出站标签。
+- **Mihomo / Sing-box**：导入对应订阅配置后，确认节点已正常载入并匹配各地区/金融/直连策略组，建议开启 TUN / 嗅探与加密 DNS 以减少泄漏风险。
 
 ## 目录结构
 
