@@ -1,0 +1,11 @@
+# 银行 - 数字银行 -> 代理相关域名/国家
+
+domain:wise.com
+domain:revolut.com
+domain:n26.com
+domain:monzo.com
+domain:starlingbank.com
+domain:ifastgb.com
+domain:ocbc.com
+domain:dbs.com
+domain:dbs.com.sg
