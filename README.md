@@ -35,49 +35,29 @@
 
 > v2rayN 中仅在配置 Geo 文件来源后更新 Geo 文件；sing-box ruleset 来源只供 sing-box 客户端使用。两者都不替代第二步的路由规则订阅，也不会修改 v2rayn-dns.json。
 
-### 第二步：导入本仓库订阅地址（`main` 分支 Raw URL）
+### 第二步：按核心导入本仓库配置（`main` 分支 Raw URL）
 
-1. **Mihomo (Clash Meta) 完整配置**：
+以下链接是**本仓库构建生成的规则/配置文件**，不是 Mihomo、sing-box、Xray 或 v2rayN 核心程序下载地址。请按你实际使用的核心选择对应格式；不同格式不能互相替代。
 
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml)
+#### Mihomo / Clash Meta 核心
 
-```
+- **完整 Mihomo 配置（YAML）**：[mihomo-smart-routing.yaml](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml)
 
-2. **Sing-box 完整配置**：
+#### sing-box 核心
 
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json)
+- **完整 sing-box 配置（JSON）**：[singbox-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json)
 
-```
+#### Xray 核心（通过 v2rayN 等客户端加载）
 
-3. **v2rayN / Xray 路由规则**：
+- **v2rayN / Xray 路由规则（JSON）**：[v2rayn-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json)
+- **v2rayN DNS 配置（独立配置，按需导入）**：[v2rayn-dns.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json)
 
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json)
+> v2rayN 是客户端，Xray 是它可使用的核心之一。上面的路由 JSON 是客户端规则配置，不是 Xray 核心二进制文件；DNS JSON 也需按仓库说明在 v2rayN 的相应 DNS 设置入口导入。
 
-```
+#### 订阅索引与构建信息
 
-4. **v2rayN / Xray 防泄漏 DNS 配置**：
-
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json)
-
-```
-
-5. **Base64 订阅索引**：
-
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/index-base64.txt](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/index-base64.txt)
-
-```
-
-6. **构建清单（SHA-256 与统计）**：
-
-```text
-[https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/BUILD_MANIFEST.md](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/BUILD_MANIFEST.md)
-
-```
+- **Base64 订阅索引**：[index-base64.txt](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/index-base64.txt)
+- **构建清单（SHA-256 与统计）**：[BUILD_MANIFEST.md](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/BUILD_MANIFEST.md)
 
 ### 故障排查：v2rayN 切换后延迟为 -1
 
