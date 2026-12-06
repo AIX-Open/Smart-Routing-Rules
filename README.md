@@ -43,14 +43,30 @@
 
 - **完整 Mihomo 配置（YAML）**：[mihomo-smart-routing.yaml](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml)
 
+```text
+https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/mihomo-smart-routing.yaml
+```
+
 #### sing-box 核心
 
 - **完整 sing-box 配置（JSON）**：[singbox-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json)
 
+```text
+https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/singbox-smart-routing.json
+```
+
 #### Xray 核心（通过 v2rayN 等客户端加载）
 
 - **v2rayN / Xray 路由规则（JSON）**：[v2rayn-smart-routing.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json)
+
+```text
+https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-smart-routing.json
+```
 - **v2rayN DNS 配置（独立配置，按需导入）**：[v2rayn-dns.json](https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json)
+
+```text
+https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscriptions/v2rayn-dns.json
+```
 
 > v2rayN 是客户端，Xray 是它可使用的核心之一。上面的路由 JSON 是客户端规则配置，不是 Xray 核心二进制文件；DNS JSON 也需按仓库说明在 v2rayN 的相应 DNS 设置入口导入。
 
