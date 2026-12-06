@@ -147,7 +147,7 @@ def main() -> int:
         target = "🇺🇸 美国强制出口"
         custom_route_rules.extend(group_to_route_rules(groups.get(g, {}), target))
 
-    custom_route_rules.extend(group_to_route_rules(groups.get("microsoft_proxy", {}), "direct"))
+    custom_route_rules.extend(group_to_route_rules(groups.get("microsoft_proxy", {}), "🚀 延迟最低代理"))
 
     for g in ["finance_trading", "bank_digital"]:
         custom_route_rules.extend(group_to_route_rules(groups.get(g, {}), "🏦 金融与银行分流"))
