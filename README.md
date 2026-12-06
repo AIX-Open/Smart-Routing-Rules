@@ -92,9 +92,20 @@
 * **v2rayN / Xray**：在路由设置中导入 `v2rayn-smart-routing.json`，域名解析策略建议选择 `IPIfNonMatch`，并按需结合 `v2rayn-dns.json` 配置防泄漏 DNS 与出站标签。
 * **Mihomo / Sing-box**：导入对应订阅配置后，确认节点已正常载入并匹配各地区/金融/直连策略组，建议开启 TUN / 嗅探与加密 DNS 以减少泄漏风险。
 
-## 🧭 客户端官方入口
+## 🧭 核心 / 内核与客户端官方入口
 
-按设备平台查找客户端。每个软件名称均可点击进入官方 GitHub 仓库或官方商店页面。客户端本身不包含代理节点；导入前请确认客户端支持你所使用的配置格式。
+先区分两层：**核心（Core）负责协议连接、DNS 与规则执行；客户端（GUI）负责导入配置、选择节点和管理核心。** 有些应用内置核心，有些允许切换核心。订阅能否直接导入取决于客户端和订阅格式，请以各项目文档为准。
+
+### 核心 / 内核（Core）
+
+| 核心 | 主要生态 / 用途 | 官方项目 |
+| --- | --- | --- |
+| Mihomo（原 Clash Meta 内核） | Clash / Mihomo YAML、代理组与规则 | [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) |
+| sing-box | 通用代理平台与配置核心 | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |
+| Xray-core | v2rayN、v2rayNG 等客户端可使用的核心之一 | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) |
+| v2fly-core（V2Ray） | V2Ray 协议核心；与 Xray 是不同项目 | [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core) |
+
+> **v2rayN 是图形客户端，不是核心。** v2rayN 可管理 Xray、sing-box 等核心；v2rayNG 是 Android 客户端。不要把客户端仓库和核心仓库混为一谈。
 
 ### Clash / Mihomo 客户端
 
@@ -103,28 +114,22 @@
 | Windows / macOS / Linux | Clash Verge Rev | [官方 GitHub 仓库](https://github.com/clash-verge-rev/clash-verge-rev) |
 | Android | Clash Meta for Android（CMFA） | [官方 GitHub 仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) |
 | iPhone / iPad / macOS / Apple TV | Clash Client（Apple 平台） | [官方 GitHub 仓库](https://github.com/ProjectClash/Clash-Client) |
-| iPhone / iPad | Shadowrocket（付费，闭源） | [App Store 官方页面](https://apps.apple.com/us/app/shadowrocket/id932747118) |
-| iPhone / iPad / Apple TV | Stash（付费，闭源） | [Stash 官方页面](https://stash.ws/ios) |
 | OpenWrt 路由器 | OpenClash | [官方 GitHub 仓库](https://github.com/vernesong/OpenClash) |
 | Windows / macOS / Linux / Android | FlClash | [官方 GitHub 仓库与各平台发布](https://github.com/chen08209/FlClash) |
-| 核心（非图形客户端） | Mihomo | [官方 GitHub 仓库](https://github.com/MetaCubeX/mihomo) |
 
-> FlClash 的 Windows、macOS、Linux、Android 版本统一在同一官方仓库发布。Shadowrocket 与 Stash 没有公开的官方 GitHub 客户端仓库，因此这里链接到官方 App Store / 产品页面。
->
-> “Clash OS”目前未能对应到一个可核实的官方独立客户端项目；如果你指的是 Clash for macOS，可从上面的 Clash Verge Rev、FlClash 或 Clash Client（Apple 平台）入口进入。Clash iOS 对应上表的 Clash Client。
+> “Clash OS”目前无法对应到可核实的官方独立客户端项目。如果你指的是 Clash for macOS，可使用上表中的 Clash Verge Rev、FlClash 或 Apple 平台 Clash Client。Clash iOS 对应 Clash Client。
 
-### v2rayN / Xray 客户端
+### v2rayN / V2Ray 客户端
 
 | 平台 | 客户端 | 官方入口 |
 | --- | --- | --- |
 | Windows / Linux / macOS | v2rayN | [官方 GitHub 仓库](https://github.com/2dust/v2rayN) |
 | Android | v2rayNG | [官方 GitHub 仓库](https://github.com/2dust/v2rayNG) |
 
-### sing-box 客户端与核心
+### sing-box 客户端
 
 | 平台 | 客户端 / 项目 | 官方入口 |
 | --- | --- | --- |
-| Windows / macOS / Linux / Android / iOS | sing-box 核心与文档 | [官方 GitHub 仓库](https://github.com/SagerNet/sing-box) |
 | Android | sing-box for Android | [官方 GitHub 仓库](https://github.com/SagerNet/sing-box-for-android) |
 | iOS / macOS / tvOS | sing-box for Apple | [官方 GitHub 仓库](https://github.com/SagerNet/sing-box-for-apple) |
 | Windows（实验性） | sing-box for Desktop | [官方 GitHub 仓库](https://github.com/SagerNet/sing-box-for-desktop) |
@@ -135,6 +140,20 @@
 | --- | --- | --- |
 | Windows / macOS / Linux | Throne | [官方 GitHub 仓库](https://github.com/throneproj/Throne) |
 | Android | Throne for Android | [官方 GitHub 仓库](https://github.com/throneproj/ThroneForAndroid) |
+
+### 高端 / 付费代理客户端
+
+以下项目通常以 Apple 平台为主，具体售价、可用地区与系统兼容性可能变化，请打开官方页面确认。它们是代理客户端/网络工具，不提供代理节点或订阅服务。
+
+| 平台 | 软件 | 官方入口 |
+| --- | --- | --- |
+| macOS / iPhone / iPad / Apple TV | Surge（Mac 与 iOS/tvOS 版本分别授权） | [Surge 官方网站](https://nssurge.com/) · [iOS App Store](https://apps.apple.com/us/app/surge-5/id1442620678) |
+| iPhone / iPad / Apple TV | Quantumult X | [App Store 官方页面](https://apps.apple.com/us/app/quantumult-x/id1443988620) · [官方文档](https://quantumult.app/x/) |
+| iPhone / iPad / Apple TV | Loon | [App Store 官方页面](https://apps.apple.com/us/app/loon/id1373567447) · [官方文档](https://nsloon.app/docs/intro) |
+| iPhone / iPad / Apple TV | Shadowrocket | [App Store 官方页面](https://apps.apple.com/us/app/shadowrocket/id932747118) |
+| iPhone / iPad / Apple TV | Stash | [Stash 官方页面](https://stash.ws/ios) |
+
+> Surge、Quantumult X、Loon、Shadowrocket 与 Stash 的链接指向官方开发者网站、文档或 App Store 条目；这些软件不是 GitHub 开源项目。App Store 搜索不到时，请核对 Apple ID 商店地区与开发者名称。
 
 ## 📁 目录结构
 
