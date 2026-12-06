@@ -81,7 +81,7 @@ https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscri
 
 ### Microsoft 全家桶规则
 
-`custom-rules/microsoft_proxy.txt` 单独维护 Microsoft Store、Windows Update、Microsoft 365、OneDrive、Outlook、Teams、Xbox、Azure 等域名。构建时，v2rayN、Mihomo、Sing-box 均将该组路由为 `direct`，并置于宽泛 CN 规则之前；该规则不包含阻断动作。修改此文件后运行 Step 2 构建工作流，再更新对应客户端订阅，规则才会生效。
+`custom-rules/microsoft_proxy.txt` 单独维护 Microsoft Store、Windows Update、Microsoft 365、OneDrive、Outlook、Teams、Xbox、Azure 等域名。构建时，v2rayN 的该组规则使用 `proxy` 出站；Mihomo 与 sing-box 则交给配置中的 `🚀 延迟最低代理` 策略组，由客户端当前选中的节点承载。该规则不包含阻断动作；若要改为直连，应在客户端对应策略中另行调整。修改此文件后运行 Step 2 构建工作流，再更新对应客户端订阅，规则才会生效。
 
 ### 第三步：导入与启用建议
 
