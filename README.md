@@ -160,6 +160,14 @@ https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscri
 * `build-cache/`：中间规则清单、交集检查与合并体检报告
 * `dist/` 与 `dist/subscriptions/`：各客户端构建产物与对外订阅文件
 
+## 🧭 维护入口
+
+项目目录、规则源、构建脚本和自动化工作流的维护约定见 [本地维护指南](docs/maintenance.md)。
+
+仓库架构和维护路径可在 GitHub 中查看 [维护思维导图](docs/mindmap.md)。后续 Codex 会话还可读取仓库根目录的 `AGENTS.md`，直接按项目约定开展工作。
+
+目录补充：`docs/` 保存维护说明与项目导图；`AGENTS.md` 保存仓库级 Codex 协作约定。
+
 ## 🙏 致谢
 
 * **🌍 上游规则仓库维护者**（如 `blackmatrix7`、Loyalsoldier、DustinWin 等）：感谢长期高质量维护与高频更新的规则生态，为分流体系提供坚实基础。

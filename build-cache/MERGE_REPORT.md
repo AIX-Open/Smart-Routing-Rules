@@ -1,6 +1,6 @@
 # Merge & Validation Report
 
-- Generated at (UTC): 2026-12-07 06:33:15
+- Generated at (UTC): 2026-12-07 06:16:44
 - Total custom groups: 14
 - Invalid entries skipped: 0
 - Cross-group overlapping rules: 21
@@ -11,7 +11,7 @@
 - `openai_us_strict`: **60** (domain_suffix=41, geosite=1, ip_cidr=18)
 - `anthropic_us_strict`: **24** (domain_suffix=20, full_domain=1, geosite=1, ip_cidr=2)
 - `ai_other_us_strict`: **11** (domain_suffix=10, geosite=1)
-- `microsoft_proxy`: **26** (domain_suffix=26)
+- `microsoft_proxy`: **52** (domain_suffix=52)
 - `social_us_strict`: **52** (domain_suffix=34, geosite=10, ip_cidr=8)
 - `finance_trading`: **9** (domain_suffix=9)
 - `bank_us`: **8** (domain_suffix=8)

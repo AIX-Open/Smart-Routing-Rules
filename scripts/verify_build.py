@@ -22,6 +22,7 @@ EXPECTED_GROUPS: List[str] = [
     "openai_us_strict",
     "anthropic_us_strict",
     "ai_other_us_strict",
+    "microsoft_proxy",
     "social_us_strict",
     "finance_trading",
     "bank_us",
@@ -42,6 +43,11 @@ REQUIRED_SUB_FILES: List[str] = [
 ]
 
 ALLOWED_V2RAYN_OUTBOUNDS = {"proxy", "direct", "block"}
+MICROSOFT_STORE_DOMAINS = [
+    "displaycatalog-caching.bigcatalog-frontdoor-prod.commerce.microsoft.com",
+    "storeedgefd.dsx.mp.microsoft.com",
+    "dl.delivery.mp.microsoft.com",
+]
 
 
 def check_json_file(path: Path) -> Dict[str, Any]:
@@ -73,6 +79,11 @@ def main() -> int:
                 total = sum(len(v) for v in groups[g].values())
                 if total == 0:
                     warnings.append(f"Group has 0 entries: {g}")
+
+        microsoft_suffixes = set(groups.get("microsoft_proxy", {}).get("domain_suffix", []))
+        for domain in MICROSOFT_STORE_DOMAINS:
+            if domain not in microsoft_suffixes:
+                errors.append(f"Microsoft proxy rules missing Store domain suffix: {domain}")
     except Exception as exc:
         errors.append(str(exc))
 
@@ -93,6 +104,10 @@ def main() -> int:
         for required_token in ["proxy-groups:", "rules:", "🇺🇸 美国强制出口", "REJECT"]:
             if required_token not in m_text:
                 errors.append(f"Mihomo profile missing expected token: {required_token}")
+        for domain in MICROSOFT_STORE_DOMAINS:
+            expected_route = f"DOMAIN-SUFFIX,{domain},🚀 延迟最低代理"
+            if expected_route not in m_text:
+                errors.append(f"Mihomo profile missing proxy-routed Store domain: {domain}")
 
     # 4. Verify Sing-box profile structure & US strict outbound
     sb_file = SUB_DIR / "singbox-smart-routing.json"
@@ -103,6 +118,14 @@ def main() -> int:
             for tag in ["🇺🇸 美国强制出口", "🚀 延迟最低代理", "🇨🇳 国内直连", "block", "direct"]:
                 if tag not in out_tags:
                     errors.append(f"Sing-box profile missing outbound tag: {tag}")
+            sb_rules = sb_doc.get("route", {}).get("rules", [])
+            for domain in MICROSOFT_STORE_DOMAINS:
+                if not any(
+                    domain in rule.get("domain_suffix", [])
+                    and rule.get("outbound") == "🚀 延迟最低代理"
+                    for rule in sb_rules if isinstance(rule, dict)
+                ):
+                    errors.append(f"Sing-box profile missing proxy-routed Store domain: {domain}")
         except Exception as exc:
             errors.append(f"Sing-box JSON parse error: {exc}")
 
@@ -124,6 +147,13 @@ def main() -> int:
                         errors.append(
                             f"v2rayn-smart-routing.json rule[{idx}] has invalid outboundTag: {tag}"
                         )
+                for domain in MICROSOFT_STORE_DOMAINS:
+                    if not any(
+                        rule.get("outboundTag") == "proxy"
+                        and f"domain:{domain}" in rule.get("domain", [])
+                        for rule in v2_doc if isinstance(rule, dict)
+                    ):
+                        errors.append(f"v2rayn profile missing proxy-routed Store domain: {domain}")
         except Exception as exc:
             errors.append(f"v2rayn-smart-routing.json error: {exc}")
 
