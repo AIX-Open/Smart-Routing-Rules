@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
+from source_freshness import ensure_custom_rules_current
+
 ROOT = Path(__file__).resolve().parent.parent
 MERGED_FILE = ROOT / "build-cache" / "merged_rules.json"
 DIST_DIR = ROOT / "dist"
@@ -67,10 +69,13 @@ def check_non_empty_file(path: Path) -> str:
 def main() -> int:
     errors: List[str] = []
     warnings: List[str] = []
+    microsoft_suffixes: set[str] = set()
+    microsoft_full_domains: set[str] = set()
 
     # 1. Verify merged_rules.json & group completeness
     try:
         merged_doc = check_json_file(MERGED_FILE)
+        ensure_custom_rules_current(merged_doc, ROOT)
         groups = merged_doc.get("groups", {})
         for g in EXPECTED_GROUPS:
             if g not in groups:
@@ -80,7 +85,11 @@ def main() -> int:
                 if total == 0:
                     warnings.append(f"Group has 0 entries: {g}")
 
-        microsoft_suffixes = set(groups.get("microsoft_proxy", {}).get("domain_suffix", []))
+        microsoft_group = groups.get("microsoft_proxy", {})
+        microsoft_suffixes = set(microsoft_group.get("domain_suffix", []))
+        microsoft_full_domains = set(microsoft_group.get("full_domain", []))
+        if not microsoft_suffixes and not microsoft_full_domains:
+            errors.append("Microsoft proxy group contains no domain rules.")
         for domain in MICROSOFT_STORE_DOMAINS:
             if domain not in microsoft_suffixes:
                 errors.append(f"Microsoft proxy rules missing Store domain suffix: {domain}")
@@ -108,6 +117,29 @@ def main() -> int:
             expected_route = f"DOMAIN-SUFFIX,{domain},🚀 延迟最低代理"
             if expected_route not in m_text:
                 errors.append(f"Mihomo profile missing proxy-routed Store domain: {domain}")
+        for domain in microsoft_suffixes:
+            if f"DOMAIN-SUFFIX,{domain},🚀 延迟最低代理" not in m_text:
+                errors.append(f"Mihomo profile missing Microsoft suffix route: {domain}")
+        for domain in microsoft_full_domains:
+            if f"DOMAIN,{domain},🚀 延迟最低代理" not in m_text:
+                errors.append(f"Mihomo profile missing Microsoft exact-domain route: {domain}")
+
+    # Check every Microsoft input in both standalone providers and subscription copies.
+    mihomo_provider_paths = [
+        DIST_DIR / "mihomo" / "rules" / "microsoft_proxy.yaml",
+        SUB_DIR / "rules" / "mihomo" / "microsoft_proxy.yaml",
+    ]
+    for path in mihomo_provider_paths:
+        try:
+            text = check_non_empty_file(path)
+            for domain in microsoft_suffixes:
+                if f"DOMAIN-SUFFIX,{domain}" not in text:
+                    errors.append(f"{path} missing Microsoft suffix: {domain}")
+            for domain in microsoft_full_domains:
+                if f"DOMAIN,{domain}" not in text:
+                    errors.append(f"{path} missing Microsoft exact domain: {domain}")
+        except Exception as exc:
+            errors.append(str(exc))
 
     # 4. Verify Sing-box profile structure & US strict outbound
     sb_file = SUB_DIR / "singbox-smart-routing.json"
@@ -126,8 +158,41 @@ def main() -> int:
                     for rule in sb_rules if isinstance(rule, dict)
                 ):
                     errors.append(f"Sing-box profile missing proxy-routed Store domain: {domain}")
+            routed_suffixes = {
+                domain
+                for rule in sb_rules if isinstance(rule, dict)
+                if rule.get("outbound") == "🚀 延迟最低代理"
+                for domain in rule.get("domain_suffix", [])
+            }
+            routed_full = {
+                domain
+                for rule in sb_rules if isinstance(rule, dict)
+                if rule.get("outbound") == "🚀 延迟最低代理"
+                for domain in rule.get("domain", [])
+            }
+            for domain in microsoft_suffixes - routed_suffixes:
+                errors.append(f"Sing-box profile missing Microsoft suffix route: {domain}")
+            for domain in microsoft_full_domains - routed_full:
+                errors.append(f"Sing-box profile missing Microsoft exact-domain route: {domain}")
         except Exception as exc:
             errors.append(f"Sing-box JSON parse error: {exc}")
+
+    # 4b. Verify all Microsoft rules in standalone Sing-box rule-set outputs.
+    for path in [
+        DIST_DIR / "singbox" / "rules" / "microsoft_proxy.json",
+        SUB_DIR / "rules" / "singbox" / "microsoft_proxy.json",
+    ]:
+        try:
+            doc = check_json_file(path)
+            rules = doc.get("rules", []) if isinstance(doc, dict) else []
+            suffixes = {domain for rule in rules if isinstance(rule, dict) for domain in rule.get("domain_suffix", [])}
+            full_domains = {domain for rule in rules if isinstance(rule, dict) for domain in rule.get("domain", [])}
+            for domain in microsoft_suffixes - suffixes:
+                errors.append(f"{path} missing Microsoft suffix: {domain}")
+            for domain in microsoft_full_domains - full_domains:
+                errors.append(f"{path} missing Microsoft exact domain: {domain}")
+        except Exception as exc:
+            errors.append(str(exc))
 
     # 5. Verify v2rayN rule-set array & DNS config
     v2_route_file = SUB_DIR / "v2rayn-smart-routing.json"
@@ -147,13 +212,20 @@ def main() -> int:
                         errors.append(
                             f"v2rayn-smart-routing.json rule[{idx}] has invalid outboundTag: {tag}"
                         )
+                routed_domains = {
+                    entry
+                    for rule in v2_doc if isinstance(rule, dict) and rule.get("outboundTag") == "proxy"
+                    for entry in rule.get("domain", [])
+                }
                 for domain in MICROSOFT_STORE_DOMAINS:
-                    if not any(
-                        rule.get("outboundTag") == "proxy"
-                        and f"domain:{domain}" in rule.get("domain", [])
-                        for rule in v2_doc if isinstance(rule, dict)
-                    ):
+                    if f"domain:{domain}" not in routed_domains:
                         errors.append(f"v2rayn profile missing proxy-routed Store domain: {domain}")
+                for domain in microsoft_suffixes:
+                    if f"domain:{domain}" not in routed_domains:
+                        errors.append(f"v2rayn profile missing Microsoft suffix route: {domain}")
+                for domain in microsoft_full_domains:
+                    if f"full:{domain}" not in routed_domains:
+                        errors.append(f"v2rayn profile missing Microsoft exact-domain route: {domain}")
         except Exception as exc:
             errors.append(f"v2rayn-smart-routing.json error: {exc}")
 
@@ -165,6 +237,36 @@ def main() -> int:
                 errors.append("v2rayn-dns.json missing 'dns' protocol outbound.")
         except Exception as exc:
             errors.append(f"v2rayn-dns.json error: {exc}")
+
+    # 6. Ensure subscription profiles and provider files are byte-for-byte copies
+    # of the outputs produced from the canonical merged rules.
+    artifact_pairs = [
+        (DIST_DIR / "mihomo" / "mihomo-smart-routing.yaml", SUB_DIR / "mihomo-smart-routing.yaml"),
+        (DIST_DIR / "singbox" / "singbox-smart-routing.json", SUB_DIR / "singbox-smart-routing.json"),
+        (DIST_DIR / "v2rayn" / "v2rayn-smart-routing.json", SUB_DIR / "v2rayn-smart-routing.json"),
+        (DIST_DIR / "v2rayn" / "v2rayn-dns.json", SUB_DIR / "v2rayn-dns.json"),
+        (DIST_DIR / "mihomo" / "rules" / "microsoft_proxy.yaml", SUB_DIR / "rules" / "mihomo" / "microsoft_proxy.yaml"),
+        (DIST_DIR / "singbox" / "rules" / "microsoft_proxy.json", SUB_DIR / "rules" / "singbox" / "microsoft_proxy.json"),
+    ]
+    for source, subscription in artifact_pairs:
+        try:
+            if not source.exists() or not subscription.exists():
+                errors.append(f"Missing generated/subscription pair: {source} -> {subscription}")
+            elif source.read_bytes() != subscription.read_bytes():
+                errors.append(f"Subscription artifact is stale: {subscription}")
+        except Exception as exc:
+            errors.append(str(exc))
+
+    # Docs describe the stable Microsoft rule layer and link the architecture map.
+    try:
+        mindmap = check_non_empty_file(ROOT / "docs" / "mindmap.md")
+        readme = check_non_empty_file(ROOT / "README.md")
+        if "microsoft_proxy" not in mindmap or "Store" not in mindmap:
+            errors.append("docs/mindmap.md is missing the Microsoft/Store rule layer.")
+        if "docs/mindmap.md" not in readme:
+            errors.append("README.md does not link to docs/mindmap.md.")
+    except Exception as exc:
+        errors.append(str(exc))
 
     for w in warnings:
         print(f"[WARN] {w}")

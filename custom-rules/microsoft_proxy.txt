@@ -1,8 +1,8 @@
 # Microsoft 全家桶代理规则
-# Microsoft Store / Windows Update / Microsoft 365 / OneDrive / SharePoint / Outlook / Teams / Xbox / Azure
-# 规则按 domain suffix 匹配，交由客户端代理策略组处理；不设置阻断动作。
+# 统一使用 domain suffix 输入语法；构建器会分别转成 Mihomo、sing-box、v2rayN 格式。
+# 本组固定走代理策略，不在此定义 direct / reject / block。
 
-# Store 目录、授权、图片与安装包分发/CDN
+# Store 目录、授权、图片与交付 CDN
 domain:displaycatalog-caching.bigcatalog-frontdoor-prod.commerce.microsoft.com
 domain:commerce.microsoft.com
 domain:displaycatalog.mp.microsoft.com
@@ -13,26 +13,38 @@ domain:delivery.mp.microsoft.com
 domain:licensing.mp.microsoft.com
 domain:purchase.mp.microsoft.com
 domain:store-images.s-microsoft.com
+domain:img-prod-cms-rt-microsoft-com.akamaized.net
 
-# Windows、身份认证与 Microsoft 365
+# Windows、系统更新、短链与身份认证
 domain:microsoft.com
 domain:microsoftstore.com
-domain:microsoftonline.com
-domain:msauth.net
-domain:msftauth.net
-domain:msft.net
+domain:windows.com
+domain:windows.net
+domain:windowsupdate.com
 domain:msftconnecttest.com
 domain:msftncsi.com
-domain:windows.com
-domain:windowsupdate.com
-domain:windows.net
+domain:msedge.net
+domain:msecnd.net
+domain:aka.ms
 domain:live.com
 domain:live.net
+domain:microsoftonline.com
+domain:microsoftonline-p.com
+domain:microsoftonline-p.net
+domain:msauth.net
+domain:msauthimages.net
+domain:msftauth.net
+domain:msftauthimages.net
+domain:msidentity.com
+domain:msft.net
+
+# Microsoft 365 / Office
 domain:office.com
 domain:office.net
 domain:office365.com
 domain:microsoft365.com
 domain:officecdn.microsoft.com
+domain:officecdn-microsoft-com.akamaized.net
 domain:officeclient.microsoft.com
 
 # OneDrive、SharePoint、Outlook、Teams 与 Skype
@@ -41,23 +53,48 @@ domain:1drv.com
 domain:1drv.ms
 domain:sharepoint.com
 domain:sharepointonline.com
+domain:sharepoint-df.com
 domain:outlook.com
 domain:outlook.office.com
 domain:outlook.office365.com
 domain:teams.microsoft.com
 domain:teams.live.com
+domain:msteams.net
 domain:skype.com
 domain:skypeforbusiness.com
 
-# Xbox、Azure 与开发工具
+# Xbox 与游戏服务
 domain:xbox.com
+domain:xbox.co
+domain:xbox.eu
+domain:xbox.org
+domain:xbox360.com
+domain:xboxone.com
 domain:xboxlive.com
+domain:xboxlive.cn
 domain:xboxservices.com
+domain:xboxab.com
+domain:xboxgamepass.com
+domain:xboxgamestudios.com
+domain:xboxplayanywhere.com
+domain:xboxstudios.com
+
+# Azure、开发者服务与包分发
 domain:azure.com
 domain:azure.net
+domain:azure-api.cn
+domain:azure-apihub.cn
+domain:azure-apim.net
+domain:azure.cn
+domain:azurecr.cn
 domain:azureedge.net
-domain:azurewebsites.net
 domain:azurefd.net
+domain:azurefd.us
+domain:azurewebsites.net
 domain:windowsazure.com
+domain:trafficmanager.net
 domain:visualstudio.com
+domain:visualstudio.net
+domain:vsassets.io
 domain:nuget.org
+domain:nugettest.org

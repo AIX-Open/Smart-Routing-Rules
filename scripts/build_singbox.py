@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
+from source_freshness import ensure_custom_rules_current, write_text_lf
+
 ROOT = Path(__file__).resolve().parent.parent
 MERGED_FILE = ROOT / "build-cache" / "merged_rules.json"
 TEMPLATE_FILE = ROOT / "templates" / "singbox-template.json"
@@ -95,6 +97,7 @@ def group_to_route_rules(group_data: Dict[str, Any], outbound_tag: str) -> List[
 def main() -> int:
     try:
         merged_doc = load_json_strict(MERGED_FILE, "merged_rules")
+        ensure_custom_rules_current(merged_doc, ROOT)
         template_doc = load_json_strict(TEMPLATE_FILE, "singbox-template")
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
@@ -115,9 +118,9 @@ def main() -> int:
     # 1. Export headless rule-set JSON files for every group
     for gname, gdata in groups.items():
         ruleset_doc = build_singbox_headless_ruleset(gdata)
-        (RULES_OUT_DIR / f"{gname}.json").write_text(
+        write_text_lf(
+            RULES_OUT_DIR / f"{gname}.json",
             json.dumps(ruleset_doc, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
         )
 
     # 2. Inject custom routing rules into template
@@ -173,9 +176,9 @@ def main() -> int:
     route_section["final"] = "🚀 延迟最低代理"
 
     out_profile = DIST_DIR / "singbox-smart-routing.json"
-    out_profile.write_text(
+    write_text_lf(
+        out_profile,
         json.dumps(config, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
     print(f"Built Sing-box rulesets ({len(groups)}) and profile ({out_profile}) with {len(merged_route_rules)} route rules.")
     return 0

@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
+from source_freshness import ensure_custom_rules_current, write_text_lf
+
 ROOT = Path(__file__).resolve().parent.parent
 MERGED_FILE = ROOT / "build-cache" / "merged_rules.json"
 TEMPLATE_FILE = ROOT / "templates" / "v2rayn-dns-template.json"
@@ -103,13 +105,14 @@ def main() -> int:
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     merged_doc = json.loads(MERGED_FILE.read_text(encoding="utf-8"))
+    ensure_custom_rules_current(merged_doc, ROOT)
     groups: Dict[str, Dict[str, Any]] = merged_doc.get("groups", {})
     template_doc: Dict[str, Any] = json.loads(TEMPLATE_FILE.read_text(encoding="utf-8"))
 
     # Export standalone anti-leak DNS & hijack config for v2rayN
-    (DIST_DIR / "v2rayn-dns.json").write_text(
+    write_text_lf(
+        DIST_DIR / "v2rayn-dns.json",
         json.dumps(template_doc, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
 
     rule_list: List[Dict[str, Any]] = []
@@ -189,9 +192,9 @@ def main() -> int:
     if fallback_rule:
         rule_list.append(fallback_rule)
 
-    (DIST_DIR / "v2rayn-smart-routing.json").write_text(
+    write_text_lf(
+        DIST_DIR / "v2rayn-smart-routing.json",
         json.dumps(rule_list, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
     print(f"Built v2rayN rule-set array ({len(rule_list)} rules) and DNS config.")
     return 0

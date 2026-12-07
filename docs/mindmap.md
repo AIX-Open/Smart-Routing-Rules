@@ -25,10 +25,13 @@ mindmap
         规范化 去重
         生成 merged_rules.json
         输出合并与交集报告
+      scripts/source_freshness.py
+        SHA-256 记录自定义规则源
+        拒绝过期 merged_rules 缓存
       scripts/verify_build.py
-        组完整性
-        各客户端结构
-        Microsoft Store 域名与代理出口
+        组完整性与源文件新鲜度
+        Microsoft 全量规则跨客户端覆盖
+        订阅副本与构建产物一致
     客户端构建
       templates
         mihomo-template.yaml
@@ -47,6 +50,7 @@ mindmap
       pull-upstream.yml 每日 02:00 UTC
       build-and-release.yml 每日 02:30 UTC
       上游成功后触发构建
+      main 规则/脚本/模板变更触发
       workflow_dispatch 手动运行
       提交 upstream-cache build-cache dist
     日常维护

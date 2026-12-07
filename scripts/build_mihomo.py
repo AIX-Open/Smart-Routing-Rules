@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 from typing import Dict, List
 
+from source_freshness import ensure_custom_rules_current, write_text_lf
+
 ROOT = Path(__file__).resolve().parent.parent
 MERGED_FILE = ROOT / "build-cache" / "merged_rules.json"
 TEMPLATE_FILE = ROOT / "templates" / "mihomo-template.yaml"
@@ -64,7 +66,7 @@ def write_classical_yaml(path: Path, payload: List[str]) -> None:
     out_lines = ["payload:"]
     for item in payload:
         out_lines.append(f"  - '{item}'")
-    path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    write_text_lf(path, "\n".join(out_lines) + "\n")
 
 
 def main() -> None:
@@ -75,6 +77,7 @@ def main() -> None:
 
     RULES_OUT_DIR.mkdir(parents=True, exist_ok=True)
     merged_doc = json.loads(MERGED_FILE.read_text(encoding="utf-8"))
+    ensure_custom_rules_current(merged_doc, ROOT)
     groups: Dict[str, Dict[str, List[str]]] = merged_doc.get("groups", {})
 
     # 1. Export individual classical rule provider files for every group
@@ -136,7 +139,7 @@ def main() -> None:
         head = template_text.rstrip() + "\n"
 
     rules_block = "rules:\n" + "".join(f'  - "{r}"\n' for r in final_rules)
-    (DIST_DIR / "mihomo-smart-routing.yaml").write_text(head + rules_block, encoding="utf-8")
+    write_text_lf(DIST_DIR / "mihomo-smart-routing.yaml", head + rules_block)
     print(f"Built Mihomo rule providers ({len(groups)}) and full profile with {len(final_rules)} rules.")
 
 

@@ -1,0 +1,7 @@
+/README.md text eol=lf
+/build-cache/** text eol=lf
+/custom-rules/** text eol=lf
+/dist/** text eol=lf
+/docs/** text eol=lf
+/scripts/** text eol=lf
+/.github/** text eol=lf

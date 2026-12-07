@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List
 
+from source_freshness import ensure_custom_rules_current, write_text_lf
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST_ROOT = ROOT / "dist"
 SUB_DIR = DIST_ROOT / "subscriptions"
@@ -69,14 +71,16 @@ def main() -> None:
     for name in copied:
         raw_index_lines.append(name)
     b64_index = base64.b64encode("\n".join(raw_index_lines).encode("utf-8")).decode("ascii")
-    (SUB_DIR / "index-base64.txt").write_text(b64_index + "\n", encoding="utf-8")
+    write_text_lf(SUB_DIR / "index-base64.txt", b64_index + "\n")
 
     # Collect summary stats from merged_rules.json if present
+    if not MERGED_FILE.exists():
+        raise FileNotFoundError(f"Missing {MERGED_FILE}; run scripts/fetch_and_merge.py first.")
+    merged_doc = json.loads(MERGED_FILE.read_text(encoding="utf-8"))
+    ensure_custom_rules_current(merged_doc, ROOT)
     group_counts: Dict[str, int] = {}
-    if MERGED_FILE.exists():
-        merged_doc = json.loads(MERGED_FILE.read_text(encoding="utf-8"))
-        for gname, gdata in merged_doc.get("groups", {}).items():
-            group_counts[gname] = sum(len(v) for v in gdata.values())
+    for gname, gdata in merged_doc.get("groups", {}).items():
+        group_counts[gname] = sum(len(v) for v in gdata.values())
 
     manifest_lines = [
         "# Build & Subscription Manifest",
@@ -100,7 +104,7 @@ def main() -> None:
         for gname, cnt in group_counts.items():
             manifest_lines.append(f"- `{gname}`: {cnt} normalized entries")
 
-    (DIST_ROOT / "BUILD_MANIFEST.md").write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+    write_text_lf(DIST_ROOT / "BUILD_MANIFEST.md", "\n".join(manifest_lines) + "\n")
     print(f"Aggregated {len(copied)} subscription profiles into {SUB_DIR}.")
 
 

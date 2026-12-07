@@ -166,7 +166,7 @@ https://raw.githubusercontent.com/AIX-Open/Smart-Routing-Rules/main/dist/subscri
 
 仓库架构和维护路径可在 GitHub 中查看 [维护思维导图](docs/mindmap.md)。后续 Codex 会话还可读取仓库根目录的 `AGENTS.md`，直接按项目约定开展工作。
 
-目录补充：`docs/` 保存维护说明与项目导图；`AGENTS.md` 保存仓库级 Codex 协作约定。
+目录补充：`docs/` 保存维护说明与项目导图；`AGENTS.md` 保存仓库级 Codex 协作约定。构建校验会比较自定义规则源与合并缓存的 SHA-256，并逐条核对 Microsoft 规则在各客户端产物及订阅中的路由。提交规则或构建代码到 main 后，GitHub Actions 会自动重建并发布订阅。
 
 ## 🙏 致谢
 

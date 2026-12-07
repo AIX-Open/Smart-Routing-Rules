@@ -1,6 +1,16 @@
 name: Step 2 - Build Rules & Multi-Client Subscriptions
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "custom-rules/**"
+      - "scripts/**"
+      - "templates/**"
+      - "docs/**"
+      - "README.md"
+      - "AGENTS.md"
+      - ".github/workflows/build-and-release.yml"
   schedule:
     # 每天 UTC 02:30（北京时间 10:30）运行，晚于 02:00 的上游拉取任务 30 分钟
     - cron: "30 2 * * *"

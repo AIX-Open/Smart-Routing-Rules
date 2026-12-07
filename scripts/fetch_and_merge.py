@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Set
 
+from source_freshness import custom_rule_sha256, write_text_lf
+
 ROOT = Path(__file__).resolve().parent.parent
 CUSTOM_DIR = ROOT / "custom-rules"
 UPSTREAM_DIR = ROOT / "upstream-cache"
@@ -211,15 +213,16 @@ def main() -> None:
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "source_sha256": {"custom_rules": custom_rule_sha256(ROOT)},
         "groups": merged,
         "upstream_counts": upstream_stats,
         "invalid_entries": invalid_entries,
         "overlaps": overlaps,
     }
 
-    (OUT_DIR / "merged_rules.json").write_text(
+    write_text_lf(
+        OUT_DIR / "merged_rules.json",
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
     )
 
     report_lines = [
@@ -227,6 +230,7 @@ def main() -> None:
         "",
         f"- Generated at (UTC): {payload['generated_at_utc']}",
         f"- Total custom groups: {len(merged)}",
+        f"- Custom rule sources fingerprinted: {len(payload['source_sha256']['custom_rules'])}",
         f"- Invalid entries skipped: {len(invalid_entries)}",
         f"- Cross-group overlapping rules: {len(overlaps)}",
         "",
@@ -253,7 +257,7 @@ def main() -> None:
         for rule_key, grps in overlaps.items():
             report_lines.append(f"- `{rule_key}` -> {', '.join(grps)}")
 
-    (OUT_DIR / "MERGE_REPORT.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+    write_text_lf(OUT_DIR / "MERGE_REPORT.md", "\n".join(report_lines) + "\n")
     print(f"Merged {len(merged)} groups; overlaps={len(overlaps)}; invalid={len(invalid_entries)}")
 
 
