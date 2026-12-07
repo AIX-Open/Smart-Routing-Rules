@@ -1,9 +1,28 @@
 # Microsoft 全家桶代理规则
-# Microsoft Store / Windows Update / Microsoft 365 / OneDrive / Outlook / Teams / Xbox / Azure
-# 匹配后交由客户端 proxy 出站处理，跟随当前选择的代理节点；不设置阻断规则。
+# Microsoft Store / Windows Update / Microsoft 365 / OneDrive / SharePoint / Outlook / Teams / Xbox / Azure
+# 规则按 domain suffix 匹配，交由客户端代理策略组处理；不设置阻断动作。
 
+# Store 目录、授权、图片与安装包分发/CDN
+domain:displaycatalog-caching.bigcatalog-frontdoor-prod.commerce.microsoft.com
+domain:commerce.microsoft.com
+domain:displaycatalog.mp.microsoft.com
+domain:storeedgefd.dsx.mp.microsoft.com
+domain:dl.delivery.mp.microsoft.com
+domain:tlu.dl.delivery.mp.microsoft.com
+domain:delivery.mp.microsoft.com
+domain:licensing.mp.microsoft.com
+domain:purchase.mp.microsoft.com
+domain:store-images.s-microsoft.com
+
+# Windows、身份认证与 Microsoft 365
 domain:microsoft.com
 domain:microsoftstore.com
+domain:microsoftonline.com
+domain:msauth.net
+domain:msftauth.net
+domain:msft.net
+domain:msftconnecttest.com
+domain:msftncsi.com
 domain:windows.com
 domain:windowsupdate.com
 domain:windows.net
@@ -13,18 +32,32 @@ domain:office.com
 domain:office.net
 domain:office365.com
 domain:microsoft365.com
-domain:msftconnecttest.com
-domain:msftncsi.com
+domain:officecdn.microsoft.com
+domain:officeclient.microsoft.com
+
+# OneDrive、SharePoint、Outlook、Teams 与 Skype
 domain:onedrive.com
 domain:1drv.com
+domain:1drv.ms
 domain:sharepoint.com
+domain:sharepointonline.com
 domain:outlook.com
 domain:outlook.office.com
+domain:outlook.office365.com
 domain:teams.microsoft.com
+domain:teams.live.com
 domain:skype.com
+domain:skypeforbusiness.com
+
+# Xbox、Azure 与开发工具
 domain:xbox.com
 domain:xboxlive.com
+domain:xboxservices.com
 domain:azure.com
+domain:azure.net
 domain:azureedge.net
+domain:azurewebsites.net
+domain:azurefd.net
+domain:windowsazure.com
 domain:visualstudio.com
 domain:nuget.org
