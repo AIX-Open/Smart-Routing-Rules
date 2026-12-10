@@ -1,6 +1,6 @@
 # Merge & Validation Report
 
-- Generated at (UTC): 2026-12-10 16:12:11
+- Generated at (UTC): 2026-12-10 17:04:24
 - Total custom groups: 14
 - Custom rule sources fingerprinted: 14
 - Invalid entries skipped: 0
